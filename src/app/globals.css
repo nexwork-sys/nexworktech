@@ -82,10 +82,6 @@ body { background: #000; color: #fff; font-family: var(--font-sans); -webkit-fon
 
 @media (max-width: 720px) {
   .nx-hero { min-height: 80vh; padding: 48px 18px 36px; }
-  .nx-hero:has(+ .nx-wall) { padding-top: 58vw; }
-  .nx-hero h1 { font-size: 12vw; }
-  .nx-row { grid-template-columns: 1fr; }
-  .nx-wall { gap: 10px; padding: 0 18px; }
   .nx-tile:hover { transform: none; }
   .nx-panel { grid-template-columns: 1fr; gap: 24px; }
   .nx-panel p { font-size: 1rem; margin-top: 14px; }
@@ -115,3 +111,54 @@ body { background: #000; color: #fff; font-family: var(--font-sans); -webkit-fon
 .nx-admin [class*="bg-[#1"], .nx-admin [class*="bg-[#0"] { background-color: #fff; }
 .nx-admin [class*="border-[#"] { border-color: #dbe0e8; }
 .nx-admin input:not([type="color"]):not([type="checkbox"]), .nx-admin textarea, .nx-admin select { background-color: #fff; border-color: #cbd5e1; color: #0f172a; }
+
+/* ---------- Home: text left, cards right ---------- */
+.nx-hero { justify-content: center; }
+.nx-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; text-align: left; }
+.nx-hero h1 { font-size: clamp(2.5rem, 8.6vw, 6rem); line-height: 1; max-width: 100%; }
+@media (min-width: 900px) {
+  .nx-hero { justify-content: flex-start; min-height: 100vh; padding-top: 56px; }
+  .nx-copy { max-width: 54vw; }
+  .nx-hero h1 { font-size: clamp(2.6rem, 4.6vw, 6rem); }
+}
+@media (max-width: 899px) { .nx-hero { min-height: 0; } }
+
+/* ---------- Home: neeche ke sections light ---------- */
+.nx-split {
+  color: #1c1433; background: #fff; border-top: 0;
+  --color-white: #1c1433; --color-slate-300: #3f3a52; --color-slate-400: #55506a;
+}
+.nx-split:nth-of-type(even) { background: linear-gradient(135deg, #f4edff, #fff1e6); }
+.nx-split h2 { color: #3b0f78; }
+.nx-split h3 { color: #c2560a; }
+.nx-split .rounded-\[10px\] { background: #fff; border-color: #e6dcf7; box-shadow: 0 10px 30px #3b0f7812; }
+.nx-split a[class*="bg-gradient"] { color: #fff; }
+
+/* ---------- Baaki sab pages: home ke neeche jaisa light ---------- */
+.nx-pg {
+  min-height: 100vh; color: #1c1433; background: linear-gradient(135deg, #f4edff, #fff 45%, #fff1e6);
+  --nx-card: #ffffff; --nx-bg: #ffffff; --nx-text: #1c1433;
+  --color-white: #1c1433;
+  --color-slate-100: #241b3d; --color-slate-200: #2e2647; --color-slate-300: #3f3a52; --color-slate-400: #55506a;
+  --color-slate-500: #6b6680; --color-slate-600: #a39db8; --color-slate-700: #d9d0ee; --color-slate-800: #ece6f9; --color-slate-900: #f6f3fd;
+  --color-amber-300: #92400e; --color-amber-400: #b45309; --color-emerald-300: #047857; --color-emerald-400: #047857;
+  --color-rose-300: #be123c; --color-rose-400: #be123c;
+}
+.nx-pg h1, .nx-pg h2 { color: #3b0f78; }
+.nx-pg .text-cyan-200, .nx-pg .text-cyan-300, .nx-pg .text-cyan-400 { color: #b84d00; }
+.nx-pg [class*="bg-[#0"], .nx-pg [class*="bg-[#1"] { background-color: #fff; }
+.nx-pg [class*="from-[#1"] { background-image: none; background-color: #fff; }
+.nx-pg [class*="border-[#"] { border-color: #e6dcf7; }
+.nx-pg input, .nx-pg textarea, .nx-pg select { background-color: #fff; border-color: #d9d0ee; color: #1c1433; }
+
+/* ---------- Mobile: cards side se + bina gap ---------- */
+@media (max-width: 899px) {
+  .nx-hero { padding-bottom: 8px; gap: 20px; }
+  .nx-wall { row-gap: 10px; }
+  .nx-tile { transition: translate .9s cubic-bezier(.2,.8,.2,1); }
+  .nx-wait .nx-tile:nth-of-type(odd) { translate: -115% 0; }
+  .nx-wait .nx-tile:nth-of-type(even) { translate: 115% 0; }
+  .nx-tile:nth-of-type(n+3) { transition-delay: .25s; }
+  .nx-wall + section { padding-top: 16px; }
+  .nx-reel { padding-bottom: 32px; }
+}

@@ -28,6 +28,33 @@ function ImageField({ value, onChange }) {
   );
 }
 
+function LogoField({ value, onChange }) {
+  const [busy, setBusy] = useState(false);
+  const pick = async (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    if (f.size > 4 * 1024 * 1024) return alert("Logo 4MB se chhota hona chahiye.");
+    setBusy(true);
+    const url = await upload(f);
+    if (url) onChange(url);
+    setBusy(false);
+  };
+  return (
+    <div className="space-y-2">
+      {value && <div className="inline-block p-3 rounded-xl bg-black"><img src={value} alt="Current logo" className="h-12 w-auto" /></div>}
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="px-4 py-2.5 rounded-xl bg-[var(--nx-accent)] text-black text-xs font-bold cursor-pointer">
+          {busy ? "Uploading..." : "Upload logo (JPG / PNG)"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={pick} />
+        </label>
+        {value && <button type="button" onClick={() => onChange("")} className="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Remove logo</button>}
+      </div>
+      <p className="text-[11px] text-slate-500">Upload ke baad neeche "Save Website" dabayein.</p>
+    </div>
+  );
+}
+
 // Video sirf upload hota hai: browser se seedha Cloudinary (server ki size limit nahi lagti)
 function VideoField({ value, onChange }) {
   const [pct, setPct] = useState(null);
@@ -94,6 +121,7 @@ function Field({ name, value, onChange, template }) {
       <div>
         <label className="block text-[11px] text-slate-400 mb-1">{label(name)}</label>
         {/color$/i.test(name) ? <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="w-16 h-9 bg-transparent" />
+          : name === "logoImage" ? <LogoField value={value} onChange={onChange} />
           : /image$/i.test(name) ? <ImageField value={value} onChange={onChange} />
           : /video$/i.test(name) ? <VideoField value={value} onChange={onChange} />
           : long ? <textarea rows={2} className={box} value={value} onChange={(e) => onChange(e.target.value)} />
@@ -134,7 +162,7 @@ function Field({ name, value, onChange, template }) {
   return (
     <div className="space-y-3">
       {name && <p className="text-xs font-bold text-slate-200 border-b border-white/10 pb-1">{label(name)}</p>}
-      {Object.entries(value).map(([k, v]) => (
+      {Object.entries(value).filter(([k]) => !/^button\d/.test(k)).map(([k, v]) => (
         <Field key={k} name={k} value={v} template={template?.[k]} onChange={(x) => onChange({ ...value, [k]: x })} />
       ))}
     </div>

@@ -36,16 +36,10 @@ function Hero({ data, fallbackPhotos }) {
           ? photos.map((src, n) => <img key={n} src={src} alt="" className={on(n)} />)
           : [1, 2, 3, 4, 5].map((b, n) => <i key={b} className={on(n)} style={{ backgroundImage: `var(--b${b})` }} />)}
       </div>
-      <h1>{data.title}</h1>
-      <div className="nx-row">
+      <div className="nx-copy">
+        <h1>{data.title}</h1>
+        <p className="text-slate-200 max-w-[58ch] leading-relaxed">{data.text}</p>
         <p className="text-sm text-slate-400"><b className="block text-[#f33] tracking-[3px]">{data.stars}</b>{data.ratingText}</p>
-        <div>
-          <p className="text-slate-300 max-w-[46ch] leading-relaxed mb-6">{data.text}</p>
-          <div className="flex flex-wrap gap-3">
-            {data.button1Label && <a href={safeLink(data.button1Link)} className={GRAD}>{data.button1Label}</a>}
-            {data.button2Label && <a href={safeLink(data.button2Link)} className={`${CTA} border border-white/35 hover:bg-white/10`}>{data.button2Label}</a>}
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -58,32 +52,47 @@ function Clip({ src }) {
   useEffect(() => { if (ref.current?.error) Promise.resolve().then(() => setBad(src)); }, [src]);
   if (!src || bad === src) return null;
   return (
-    <section className="px-[2vw] py-12">
-      <video key={src} ref={ref} src={src} onError={() => setBad(src)} autoPlay muted loop playsInline controls className="w-full max-w-5xl mx-auto aspect-video object-contain rounded-2xl border border-white/20 bg-black" />
+    <section>
+      <video key={src} ref={ref} src={src} onError={() => setBad(src)} autoPlay muted loop playsInline controls className="block w-full aspect-video md:aspect-auto md:h-[calc(100vh-64px)] object-cover bg-black" />
     </section>
   );
 }
 
-// Scroll par wall chhoti se badi hoti hai (sirf jab wall banner ke theek neeche ho)
+// Desktop: chhoti wall right side mein, text upar nikal jaane ke baad badi hoti hai (text kabhi nahi dhakta)
+// Mobile: har card scroll par side se andar aata hai
 function Wall({ items, grow }) {
   const ref = useRef(null);
   useEffect(() => {
     const w = ref.current;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const clamp = (v) => Math.min(1, Math.max(0, v));
     const move = () => {
-      if (!grow || reduce.matches) { w.style.transform = ""; return; }
-      // mobile par bhi desktop jaisa: chhoti wall side mein, scroll par badi
-      const small = innerWidth <= 720;
-      const min = small ? 0.52 : 0.3;
-      const d = w.offsetTop - (small ? 76 : 125);
-      const p = Math.min(1, Math.max(0, scrollY / d));
-      w.style.transform = `translateY(${-(1 - p) * d}px) scale(${min + (1 - min) * p})`;
+      w.style.transform = "";
+      if (reduce.matches) return;
+      if (grow && innerWidth >= 900) {
+        const d = w.offsetTop - 100;
+        const copy = w.parentElement.querySelector(".nx-copy");
+        const a = Math.max(0, copy.getBoundingClientRect().bottom + scrollY - 100);
+        const s = 0.4 + 0.6 * clamp((scrollY - a) / Math.max(1, d - a));
+        w.style.transform = `translateY(${Math.min(0, scrollY - d)}px) scale(${s})`;
+      }
     };
+    // Mobile: wall screen par aate hi cards left/right se andar aate hain
+    let timer;
+    const io = new IntersectionObserver(([e]) => {
+      clearTimeout(timer);
+      if (e.isIntersecting) timer = setTimeout(() => w.classList.remove("nx-wait"), 250);
+      else w.classList.add("nx-wait");
+    });
+    if (!reduce.matches && !(grow && innerWidth >= 900)) {
+      w.classList.add("nx-wait");
+      io.observe(w);
+    }
     addEventListener("scroll", move, { passive: true });
     addEventListener("resize", move);
     document.fonts.ready.then(move);
     move();
-    return () => { removeEventListener("scroll", move); removeEventListener("resize", move); };
+    return () => { removeEventListener("scroll", move); removeEventListener("resize", move); io.disconnect(); clearTimeout(timer); w.classList.remove("nx-wait"); };
   }, [grow]);
   return (
     <div ref={ref} className="nx-wall" aria-label="Our services">
