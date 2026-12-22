@@ -25,7 +25,11 @@ export default function Overview({ openProject }) {
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map(([label, n]) => (
+<<<<<<< HEAD
           <div key={label} className={`${card} p-5 border-t-2 border-t-[var(--nx-accent)]`}>
+=======
+          <div key={label} className={`${card} p-5 border-t-2 border-t-[#FF7A1A]`}>
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             <p className="text-[11px] uppercase tracking-widest text-slate-400">{label}</p>
             <p className="text-3xl font-black text-white mt-1">{n}</p>
           </div>

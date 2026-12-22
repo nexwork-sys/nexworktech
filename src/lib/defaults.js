@@ -1,7 +1,11 @@
 // Pehli baar DB khali hone par ye default content daalta hai.
 // Baad mein sab kuch Admin Dashboard se badla ja sakta hai.
 
+<<<<<<< HEAD
 export const SERVICE_KINDS = ["AI Automation", "AIoT"]; // showcase / gallery ke filter
+=======
+export const SERVICE_KINDS = ["AI Automation", "AIoT", "Industrial Automation"]; // showcase / gallery ke filter
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
 export const DEFAULT_SERVICES = [
   {
@@ -19,6 +23,7 @@ export const DEFAULT_SERVICES = [
     title: "AIoT Development",
     description:
       "AI + IoT together: ESP32/Arduino/Raspberry Pi sensors, cloud dashboards and smart devices that make decisions from data — end-to-end from hardware to cloud.",
+<<<<<<< HEAD
     features: ["Smart Home & Business IoT", "Real-Time Cloud Dashboards", "Embedded Firmware + AI Logic"],
     order: 2,
   },
@@ -28,6 +33,18 @@ export const DEFAULT_SERVICES = [
     title: "Website & App Development",
     description: "Business websites, web apps and Android apps with an easy admin panel, built to bring you enquiries.",
     features: ["Business Websites", "Android & Web Apps", "Admin Dashboards"],
+=======
+    features: ["Smart Home & Industrial AIoT", "Real-Time Cloud Dashboards", "Embedded Firmware + AI Logic"],
+    order: 2,
+  },
+  {
+    kind: "industrial",
+    tag: "03 / INDUSTRIAL",
+    title: "Industrial Automation",
+    description:
+      "Electrical panels, PLC programming, SCADA/HMI and IIoT monitoring for factories and plants — reliable control systems with live data on your phone and screen.",
+    features: ["PLC + SCADA / HMI Systems", "Electrical Control Panels", "IIoT Monitoring & Alarms"],
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
     order: 3,
   },
 ];
@@ -96,6 +113,16 @@ export const DEFAULT_GALLERY = [
     description: "Camera with face detection for attendance and entry logs, with instant alerts for unknown visitors.",
     image: "/builds/aiot-ai-camera.svg",
   },
+<<<<<<< HEAD
+=======
+  {
+    id: 10,
+    title: "PLC + SCADA Monitoring Panel",
+    category: "Industrial Automation",
+    description: "PLC logic with a live SCADA/HMI screen — machine status, trends, alarms and operator controls in one panel.",
+    image: "/builds/ind-plc-scada.svg",
+  },
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 ];
 
 export const DEFAULT_PROJECTS = [

@@ -81,7 +81,11 @@ function Panel({ onClose }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.92, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
+<<<<<<< HEAD
             className="bg-[#111111] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl"
+=======
+            className="bg-[#0B1F3A] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl"
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           >
             <button onClick={onClose} className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400">
               <X className="w-5 h-5" />
@@ -93,7 +97,11 @@ function Panel({ onClose }) {
               </button>
             )}
 
+<<<<<<< HEAD
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">NEXWORK TECH REMOTE WORK</span>
+=======
+            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">NEXWORKTECH REMOTE WORK</span>
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
             {step === "choose" && (
               <div>
@@ -131,7 +139,11 @@ function Panel({ onClose }) {
                 <textarea required rows={4} className={inp} placeholder="Work details *" value={give.description} onChange={(e) => setGive({ ...give, description: e.target.value })} />
                 <input className={inp} placeholder="Budget (optional)" value={give.budget} onChange={(e) => setGive({ ...give, budget: e.target.value })} />
                 {err && <p className="text-xs text-rose-400">{err}</p>}
+<<<<<<< HEAD
                 <button disabled={busy} className="w-full py-3 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm disabled:opacity-60 inline-flex items-center justify-center gap-2">
+=======
+                <button disabled={busy} className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm disabled:opacity-60 inline-flex items-center justify-center gap-2">
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <Send className="w-4 h-4" /> {busy ? "Sending..." : "Send to admin"}
                 </button>
               </form>

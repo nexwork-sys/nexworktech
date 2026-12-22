@@ -1,7 +1,11 @@
 import { Setting } from "@/lib/models";
 import { guard, json, readBody } from "@/lib/api";
 
+<<<<<<< HEAD
 const FIELDS = ["name", "role", "photo", "bio", "experience", "location", "email", "phone", "linkedin", "instagram", "facebook", "whatsapp", "youtube", "heroTitle", "heroText", "hero1", "hero2", "hero3", "hero4", "hero5"];
+=======
+const FIELDS = ["name", "role", "photo", "bio", "experience", "location", "email", "phone", "linkedin", "instagram", "facebook", "whatsapp", "youtube"];
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
 export async function PUT(req) {
   const { error } = await guard("admin");

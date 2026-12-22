@@ -32,7 +32,11 @@ export function runCommand(text, current) {
   const on = /\bon\b/.test(c);
   const off = /\boff\b/.test(c);
 
+<<<<<<< HEAD
   if (/^(hi|hello|help|menu)\b/.test(c)) return { reply: `Hi! I'm the NEXWORK TECH Smart Home bot. ${HELP}`, state: S, changed: false };
+=======
+  if (/^(hi|hello|help|menu)\b/.test(c)) return { reply: `Hi! I'm the NEXWORKTECH Smart Home bot. ${HELP}`, state: S, changed: false };
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
   const dev = [["light 1", "l1", "Light 1"], ["light 2", "l2", "Light 2"], ["light", "l1", "Light 1"], ["fan", "fan", "Fan"], ["ac", "ac", "AC"]]
     .find((d) => new RegExp(`\\b${d[0]}\\b`).test(c));

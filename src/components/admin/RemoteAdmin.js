@@ -44,7 +44,11 @@ export default function RemoteAdmin() {
     <div className="space-y-5">
       <div className="flex flex-wrap gap-2">
         {tabs.map(([k, l]) => (
+<<<<<<< HEAD
           <button key={k} onClick={() => setSub(k)} className={`px-3 py-2 rounded-xl text-xs font-bold ${sub === k ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950" : "bg-white/5 text-slate-300 hover:bg-white/10"}`}>{l}</button>
+=======
+          <button key={k} onClick={() => setSub(k)} className={`px-3 py-2 rounded-xl text-xs font-bold ${sub === k ? "bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950" : "bg-white/5 text-slate-300 hover:bg-white/10"}`}>{l}</button>
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
         ))}
       </div>
 

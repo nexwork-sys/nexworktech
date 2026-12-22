@@ -99,6 +99,7 @@ Repo push karein, Vercel mein upar wali saari env variables daalein, deploy. Mon
 ## Database collections
 
 `users`, `projects`, `tasks`, `updates`, `commits`, `messages`, `galleryitems`, `services`, `portfolioprojects`, `reviews`, `enquiries`, `remotejobs`, `workrequests`, `jobapplications`, `settings`.
+<<<<<<< HEAD
 
 ## 10. Website Editor (Admin > Website Editor)
 
@@ -107,3 +108,5 @@ Services, client projects, reviews, owner info aur remote work apne alag tabs me
 
 Live karne se pehle: home ke **Sample rating** aur **Sample review** ko asli se badlein ya section band karein.
 (Admin mein koi review "Select to Show" karte hi sample reviews apne aap hat jaate hain.)
+=======
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a

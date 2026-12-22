@@ -166,7 +166,11 @@ export const Service = model(
   "Service",
   new Schema(
     {
+<<<<<<< HEAD
       kind: { type: String, enum: ["ai", "aiot", "industrial", "web"], default: "ai" }, // icon + showcase filter
+=======
+      kind: { type: String, enum: ["ai", "aiot", "industrial"], default: "ai" }, // icon + showcase filter
+>>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
       tag: { type: String, default: "" },
       title: { type: String, required: true, trim: true },
       description: { type: String, default: "" },
