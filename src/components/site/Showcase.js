@@ -1,0 +1,179 @@
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import { DEFS, TILES, PANELS } from "./art";
+import { safeLink } from "@/lib/content";
+
+const Art = ({ svg, ...rest }) => <div {...rest} dangerouslySetInnerHTML={{ __html: svg }} />;
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const tileSvg = (i, title) => TILES[i].replace(/(<text[^>]*>)[^<]*(<\/text>)/, (_, a, b) => a + esc(title) + b);
+const H2 = "text-3xl sm:text-5xl font-medium leading-tight";
+const CARD = "rounded-[10px] border border-white/20 p-7";
+const CTA = "inline-block px-7 py-3.5 rounded-full font-semibold";
+const GRAD = `${CTA} bg-gradient-to-r from-[#7e22ce] to-[var(--nx-accent)]`;
+
+function Split({ heading, children }) {
+  return (
+    <section className="nx-split">
+      <h2 className={H2}>{heading}</h2>
+      <div>{children}</div>
+    </section>
+  );
+}
+
+function Hero({ data, fallbackPhotos }) {
+  const photos = data.photos.filter(Boolean).length ? data.photos.filter(Boolean) : fallbackPhotos;
+  const count = photos.length || 5;
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => v + 1), 5000);
+    return () => clearInterval(t);
+  }, []);
+  const on = (n) => (n === i % count ? "on" : "");
+  return (
+    <section className="nx-hero">
+      <div className="nx-bg" aria-hidden="true">
+        {photos.length
+          ? photos.map((src, n) => <img key={n} src={src} alt="" className={on(n)} />)
+          : [1, 2, 3, 4, 5].map((b, n) => <i key={b} className={on(n)} style={{ backgroundImage: `var(--b${b})` }} />)}
+      </div>
+      <h1>{data.title}</h1>
+      <div className="nx-row">
+        <p className="text-sm text-slate-400"><b className="block text-[#f33] tracking-[3px]">{data.stars}</b>{data.ratingText}</p>
+        <div>
+          <p className="text-slate-300 max-w-[46ch] leading-relaxed mb-6">{data.text}</p>
+          <div className="flex flex-wrap gap-3">
+            {data.button1Label && <a href={safeLink(data.button1Link)} className={GRAD}>{data.button1Label}</a>}
+            {data.button2Label && <a href={safeLink(data.button2Link)} className={`${CTA} border border-white/35 hover:bg-white/10`}>{data.button2Label}</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Scroll par wall chhoti se badi hoti hai (sirf jab wall banner ke theek neeche ho)
+function Wall({ items, grow }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const w = ref.current;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const move = () => {
+      if (!grow || reduce.matches || innerWidth < 720) { w.style.transform = ""; return; }
+      const d = w.offsetTop - 125;
+      const p = Math.min(1, Math.max(0, scrollY / d));
+      w.style.transform = `translateY(${-(1 - p) * d}px) scale(${0.3 + 0.7 * p})`;
+    };
+    addEventListener("scroll", move, { passive: true });
+    addEventListener("resize", move);
+    document.fonts.ready.then(move);
+    move();
+    return () => { removeEventListener("scroll", move); removeEventListener("resize", move); };
+  }, [grow]);
+  return (
+    <div ref={ref} className="nx-wall" aria-label="Our services">
+      {items.map((t, n) => t.show && <Art key={n} className="nx-tile" style={{ "--c": t.color }} svg={tileSvg(n, t.title)} />)}
+    </div>
+  );
+}
+
+function Reel({ data, tiles }) {
+  const shown = tiles.map((t, n) => ({ ...t, n })).filter((t) => t.show);
+  const total = shown.length + 3;
+  const [slide, setSlide] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const stage = useRef(null);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) Promise.resolve().then(() => setPlaying(false));
+  }, []);
+  useEffect(() => {
+    stage.current.querySelectorAll("svg").forEach((v) => (playing ? v.unpauseAnimations() : v.pauseAnimations()));
+    if (!playing) return;
+    const t = setInterval(() => setSlide((v) => (v + 1) % total), 3500);
+    return () => clearInterval(t);
+  }, [playing, total]);
+  const cls = (n) => `nx-slide ${slide % total === n ? "on" : ""}`;
+  return (
+    <section className="nx-reel" aria-label="Showreel">
+      <div ref={stage} className={`nx-stage ${playing ? "" : "stop"}`}>
+        <div className={cls(0)}><b>{data.firstSlide}</b></div>
+        {shown.map((t, k) => (
+          <div key={t.n} className={cls(k + 1)} style={{ background: t.color }}><Art svg={tileSvg(t.n, t.title)} /></div>
+        ))}
+        <div className={`${cls(total - 2)} nx-mq`}>
+          {[1, 2, 3, 4, 5].map((k) => <p key={k}>{`${data.movingText} `.repeat(6)}</p>)}
+        </div>
+        <div className={cls(total - 1)}><b>{data.lastSlide}</b></div>
+        <i className="nx-progress" style={{ width: `${(((slide % total) + 1) / total) * 100}%` }} />
+      </div>
+      <button onClick={() => setPlaying((v) => !v)} className="mt-5 px-7 py-2.5 rounded-full bg-[var(--nx-accent)] text-black font-semibold text-sm">
+        {playing ? "Pause" : "Play"}
+      </button>
+    </section>
+  );
+}
+
+export default function Showcase({ home, approved, fallbackPhotos }) {
+  const shown = home.sections.filter((s) => s.show);
+  const view = {
+    hero: () => <Hero data={home.hero} fallbackPhotos={fallbackPhotos} />,
+    wall: (i) => <Wall items={home.wall} grow={shown[i - 1]?.id === "hero"} />,
+    reel: () => <Reel data={home.reel} tiles={home.wall} />,
+    panels: () => (
+      <section>
+        {home.panels.map((p, n) => p.show && (
+          <article key={n} className="nx-panel" style={{ "--c": p.color }}>
+            <div><h2>{p.title}</h2><p>{p.text}</p></div>
+            <Art svg={PANELS[n]} />
+          </article>
+        ))}
+      </section>
+    ),
+    care: () => (
+      <Split heading={home.care.heading}>
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {home.care.cards.map((c, n) => <div key={n} className={CARD}><h3 className="mb-2.5 font-semibold text-[var(--nx-accent)]">{c.title}</h3><p className="text-slate-400">{c.text}</p></div>)}
+        </div>
+      </Split>
+    ),
+    steps: () => (
+      <Split heading={home.steps.heading}>
+        <ol className="list-decimal pl-5">
+          {home.steps.items.map((s, n) => <li key={n} className="py-4 border-b border-white/15 text-slate-300"><b className="block text-xl text-white">{s.title}</b>{s.text}</li>)}
+        </ol>
+      </Split>
+    ),
+    // Admin ne "Select to Show" kiye reviews hon to wahi, warna sample
+    reviews: () => (
+      <Split heading={home.reviews.heading}>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {(approved.length
+            ? approved.map((r) => ({ stars: "★".repeat(r.rating) + "☆".repeat(5 - r.rating), text: `“${r.comment}” — ${r.name}` }))
+            : home.reviews.samples
+          ).map((r, n) => <div key={n} className={CARD}><h3 className="mb-2.5 text-[var(--nx-accent)]">{r.stars}</h3><p className="text-slate-400">{r.text}</p></div>)}
+        </div>
+      </Split>
+    ),
+    faq: () => (
+      <Split heading={home.faq.heading}>
+        {home.faq.items.map((f, n) => (
+          <details key={n} className="border-b border-white/20 py-5">
+            <summary className="text-xl cursor-pointer">{f.question}</summary>
+            <p className="mt-3 text-slate-400">{f.answer}</p>
+          </details>
+        ))}
+      </Split>
+    ),
+    cta: () => (
+      <Split heading={home.cta.heading}>
+        <p className="text-slate-300 mb-5">{home.cta.text}</p>
+        {home.cta.buttonLabel && <a href={safeLink(home.cta.buttonLink)} className={GRAD}>{home.cta.buttonLabel}</a>}
+      </Split>
+    ),
+  };
+  return (
+    <div className="pt-16">
+      <Art svg={DEFS} />
+      {shown.map((s, i) => <React.Fragment key={s.id}>{view[s.id](i)}</React.Fragment>)}
+    </div>
+  );
+}

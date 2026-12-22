@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ---------- NEXWORK TECH design tokens (black / orange) ---------- */
+@theme inline {
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
+
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f2f2f2;
+  --color-slate-200: #dddddd;
+  --color-slate-300: #cccccc;
+  --color-slate-400: #bdbdbd;
+  --color-slate-500: #8c8c8c;
+  --color-slate-600: #555555;
+  --color-slate-700: #333333;
+  --color-slate-800: #1b1b1b;
+  --color-slate-900: #111111;
+  --color-slate-950: #000000;
+
+  --color-cyan-200: #ffd2ad;
+  --color-cyan-300: #ffa45c;
+  --color-cyan-400: var(--nx-accent);
+  --color-orange-400: #ff9a4d;
+  --color-orange-500: var(--nx-accent);
+  --color-orange-600: #e0620a;
+}
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { background: #000; color: #fff; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: #ff7a1a; color: #000; }
+* { scrollbar-width: thin; scrollbar-color: #555 transparent; }
+:focus-visible { outline: 2px solid #6ea8ff; outline-offset: 3px; }
+@keyframes nx-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.nx-float { animation: nx-float 5s ease-in-out infinite; }
+
+/* ---------- Page headings (inner pages) ---------- */
+.nx-pg h2.tracking-tight { font-size: clamp(2.6rem, 6vw, 5.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.025em; }
+
+/* ---------- Home: hero ---------- */
+.nx-hero { position: relative; isolation: isolate; min-height: calc(100vh - 64px); padding: 60px 2vw 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.nx-hero h1 { font-weight: 400; font-size: clamp(2.8rem, 9vw, 10rem); line-height: .95; letter-spacing: -.025em; text-transform: uppercase; max-width: 12ch; overflow-wrap: break-word; }
+.nx-bg { position: absolute; inset: 0; z-index: -1; }
+.nx-bg i, .nx-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s; }
+.nx-bg .on { opacity: 1; }
+.nx-bg img.on { opacity: .45; }
+.nx-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; align-items: end; }
+
+/* ---------- Home: 3D service wall ---------- */
+.nx-wall { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 0 2vw; transform-origin: top right; position: relative; z-index: 2; perspective: 1400px; }
+.nx-tile { border-radius: 6px; padding: 3%; background: linear-gradient(145deg,#ffffff40,#0000 45%,#0005), var(--c); border-top: 1px solid #fff8; border-left: 1px solid #fff5; box-shadow: 1px 1px 0 #0009,3px 3px 0 #444a,6px 6px 0 #333a,9px 9px 0 #222,24px 30px 40px #000c; transform: rotateX(7deg) rotateY(8deg); transition: transform .4s; }
+.nx-tile:nth-of-type(even) { transform: rotateX(7deg) rotateY(-8deg); }
+.nx-tile:hover { transform: translateY(-8px); }
+.nx-tile svg { display: block; width: 100%; height: auto; }
+.nx-tile svg > g, .nx-panel svg > g { filter: drop-shadow(2px 2px 0 #0007) drop-shadow(8px 12px 8px #0007); }
+
+/* ---------- Home: showreel ---------- */
+.nx-reel { padding: 80px 3vw; text-align: center; }
+.nx-stage { position: relative; max-width: 1100px; aspect-ratio: 16/10; margin: auto; overflow: hidden; border-radius: 16px; background: #07040f; border: 1px solid #fff3; box-shadow: 0 40px 80px #7e22ce44; container-type: inline-size; }
+.nx-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(.6) translateY(20%); transition: opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.nx-slide.on { opacity: 1; transform: none; }
+.nx-slide > div { width: 92%; }
+.nx-slide svg { display: block; width: 100%; height: auto; }
+.nx-slide b { font-size: 8cqw; font-weight: 500; line-height: 1.05; text-transform: uppercase; padding: 0 4cqw; animation: nx-zoom 3.5s ease-out infinite; }
+.nx-mq p { font-size: 10cqw; line-height: 1.1; white-space: nowrap; font-weight: 600; align-self: flex-start; animation: nx-run 5s linear infinite alternate; }
+.nx-mq p:nth-child(even) { animation-direction: alternate-reverse; color: var(--nx-accent); }
+.nx-progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--nx-accent); transition: width .3s; }
+.nx-stage.stop * { animation-play-state: paused; }
+@keyframes nx-zoom { from { transform: scale(.92) } to { transform: scale(1.05) } }
+@keyframes nx-run { to { transform: translateX(-45%) } }
+
+/* ---------- Home: stacked panels ---------- */
+.nx-panel { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1.3fr; gap: 4vw; align-items: center; align-content: center; padding: 100px 6vw 50px; background: var(--c); overflow: hidden; }
+.nx-panel h2 { font-size: clamp(2.4rem, 5vw, 5rem); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
+.nx-panel p { margin-top: 24px; font-size: 1.15rem; line-height: 1.55; max-width: 44ch; }
+.nx-panel svg { display: block; width: 100%; height: auto; max-height: 68vh; transform: perspective(1000px) rotateY(-16deg) rotateX(6deg); }
+
+@media (max-width: 720px) {
+  .nx-hero { min-height: 80vh; padding: 48px 18px 36px; }
+  .nx-hero h1 { font-size: 12vw; }
+  .nx-row { grid-template-columns: 1fr; }
+  .nx-wall { grid-template-columns: 1fr; }
+  .nx-tile, .nx-tile:nth-of-type(even) { transform: none; }
+  .nx-panel { grid-template-columns: 1fr; gap: 24px; }
+  .nx-panel p { font-size: 1rem; margin-top: 14px; }
+  .nx-panel svg { max-height: 42vh; }
+}
+@media (prefers-reduced-motion: reduce) { .nx-slide b, .nx-mq p { animation: none; } }
+:root{--b1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.7%27%20cy%3D%27.3%27%3E%3Cstop%20stop-color%3D%27%236b21a8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2307040f%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27500%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.13%27%3E%3Cpath%20d%3D%27M241%20155L158%2046%27/%3E%3Ccircle%20cx%3D%27241%27%20cy%3D%27155%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M105%20369L68%2010%27/%3E%3Ccircle%20cx%3D%27105%27%20cy%3D%27369%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M405%20245L411%20281%27/%3E%3Ccircle%20cx%3D%27405%27%20cy%3D%27245%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M158%2046L296%20409%27/%3E%3Ccircle%20cx%3D%27158%27%20cy%3D%2746%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M68%2010L783%2030%27/%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%2710%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M411%20281L227%20266%27/%3E%3Ccircle%20cx%3D%27411%27%20cy%3D%27281%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M296%20409L549%20184%27/%3E%3Ccircle%20cx%3D%27296%27%20cy%3D%27409%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M783%2030L283%20399%27/%3E%3Ccircle%20cx%3D%27783%27%20cy%3D%2730%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M227%20266L176%20423%27/%3E%3Ccircle%20cx%3D%27227%27%20cy%3D%27266%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M549%20184L108%20134%27/%3E%3Ccircle%20cx%3D%27549%27%20cy%3D%27184%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M283%20399L219%20482%27/%3E%3Ccircle%20cx%3D%27283%27%20cy%3D%27399%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M176%20423L26%20424%27/%3E%3Ccircle%20cx%3D%27176%27%20cy%3D%27423%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M108%20134L656%20413%27/%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%27134%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M219%20482L266%20409%27/%3E%3Ccircle%20cx%3D%27219%27%20cy%3D%27482%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M26%20424L278%2099%27/%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%27424%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M656%20413L168%20158%27/%3E%3Ccircle%20cx%3D%27656%27%20cy%3D%27413%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M266%20409L296%20321%27/%3E%3Ccircle%20cx%3D%27266%27%20cy%3D%27409%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M278%2099L749%20491%27/%3E%3Ccircle%20cx%3D%27278%27%20cy%3D%2799%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M168%20158L381%2044%27/%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%27158%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E");--b2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.7%27%20cy%3D%27.3%27%3E%3Cstop%20stop-color%3D%27%239a3412%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2307040f%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27500%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.13%27%3E%3Crect%20x%3D%270%27%20y%3D%27322%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%2762%27%20y%3D%27348%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27124%27%20y%3D%27409%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27186%27%20y%3D%27277%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27248%27%20y%3D%27241%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27310%27%20y%3D%27276%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27372%27%20y%3D%27392%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27434%27%20y%3D%27293%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27496%27%20y%3D%27195%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27558%27%20y%3D%27303%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27620%27%20y%3D%27153%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27682%27%20y%3D%27299%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3Crect%20x%3D%27744%27%20y%3D%27309%27%20width%3D%2744%27%20height%3D%27500%27/%3E%3C/g%3E%3C/svg%3E");--b3:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.7%27%20cy%3D%27.3%27%3E%3Cstop%20stop-color%3D%27%231e3a8a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2307040f%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27500%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.13%27%3E%3Cpath%20d%3D%27M0%2060q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20105q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20150q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20195q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20240q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20285q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20330q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20375q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20420q200%20-90%20400%200t400%200%27/%3E%3Cpath%20d%3D%27M0%20465q200%20-90%20400%200t400%200%27/%3E%3C/g%3E%3C/svg%3E");--b4:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.7%27%20cy%3D%27.3%27%3E%3Cstop%20stop-color%3D%27%230f766e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2307040f%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27500%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.13%27%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%2740%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%2795%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27150%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27205%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27260%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27315%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27370%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27425%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27480%27/%3E%3Ccircle%20cx%3D%27620%27%20cy%3D%27160%27%20r%3D%27535%27/%3E%3C/g%3E%3C/svg%3E");--b5:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.7%27%20cy%3D%27.3%27%3E%3Cstop%20stop-color%3D%27%23581c87%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2307040f%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27500%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.13%27%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M160%2030h159%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M135%2060h276%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M183%2090h207%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M140%20120h291%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M71%20150h179%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M108%20180h192%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M41%20210h101%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M41%20240h296%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M190%20270h203%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M162%20300h333%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M195%20330h301%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M117%20360h134%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M80%20390h94%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M135%20420h163%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M192%20450h383%27/%3E%3Cpath%20stroke-width%3D%279%27%20d%3D%27M142%20480h201%27/%3E%3C/g%3E%3C/svg%3E");}
+
+/* ---------- Home: two-column sections ---------- */
+.nx-split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5vw; padding: 90px 6vw; border-top: 1px solid #fff2; position: relative; background: var(--nx-bg); }
+.nx-hero h1 { white-space: pre-line; }
+.nx-slide b { white-space: pre-line; }
+@media (max-width: 720px) { .nx-split { grid-template-columns: 1fr; padding: 60px 18px; } }
+:root { --nx-accent: #ff7a1a; --nx-bg: #000; --nx-card: #0a0a0a; --nx-text: #fff; }
