@@ -437,6 +437,8 @@ export default function NexworkTechWebsite() {
   const route = usePathname().slice(1) || "home";
   const [owner, setOwner] = useState(DEFAULT_OWNER);
   const [reviews, setReviews] = useState(DEFAULT_REVIEWS);
+  // Admin ki list alag, taaki public data (sirf featured) ise overwrite na kare
+  const [adminReviews, setAdminReviews] = useState([]);
   const [enquiries, setEnquiries] = useState([]);
 
   // 4-Photo Hero Background Slideshow State
@@ -519,7 +521,7 @@ export default function NexworkTechWebsite() {
     try {
       const [e, r] = await Promise.all([call("/api/enquiries"), call("/api/reviews")]);
       if (e.ok) setEnquiries(e.data.enquiries);
-      if (r.ok) setReviews(r.data.reviews);
+      if (r.ok) setAdminReviews(r.data.reviews);
     } catch {}
   };
 
@@ -602,7 +604,7 @@ export default function NexworkTechWebsite() {
 
   // Admin toggles featured status (jo select hoga wahi website par dikhega)
   const handleToggleFeatureReview = async (id) => {
-    const target = reviews.find((r) => r.id === id);
+    const target = adminReviews.find((r) => r.id === id);
     if (!target) return;
 
     const { ok, data } = await call(`/api/reviews/${id}`, "PATCH", { featured: !target.featured });
@@ -612,12 +614,12 @@ export default function NexworkTechWebsite() {
       return;
     }
     setAdminReviewNotice("");
-    setReviews(reviews.map((r) => (r.id === id ? { ...r, featured: data.review.featured } : r)));
+    setAdminReviews(adminReviews.map((r) => (r.id === id ? { ...r, featured: data.review.featured } : r)));
   };
 
   const handleDeleteReview = async (id) => {
     const { ok } = await call(`/api/reviews/${id}`, "DELETE");
-    if (ok) setReviews(reviews.filter((r) => r.id !== id));
+    if (ok) setAdminReviews(adminReviews.filter((r) => r.id !== id));
   };
 
   const handleAdminLogin = async (e) => {
@@ -641,6 +643,7 @@ export default function NexworkTechWebsite() {
     setIsAdminLoggedIn(false);
     setAdminUser(null);
     setEnquiries([]);
+    setAdminReviews([]);
     loadSite(); // public view (sirf featured reviews)
   };
 
@@ -710,7 +713,7 @@ export default function NexworkTechWebsite() {
   const showcaseItems = showcaseFilter === "All" ? gallery : gallery.filter((g) => g.category === showcaseFilter);
 
   // Sirf wahi reviews jo admin ne select kiye (koi limit nahi)
-  const featuredReviews = reviews.filter((r) => r.featured);
+  const featuredReviews = (isAdminLoggedIn ? adminReviews : reviews).filter((r) => r.featured);
 
   return (
     <div style={{ "--nx-accent": content.theme.accentColor, "--nx-bg": content.theme.backgroundColor, "--nx-card": content.theme.cardColor, "--nx-text": content.theme.textColor }} className="min-h-screen bg-[var(--nx-bg)] text-[var(--nx-text)] font-sans selection:bg-[var(--nx-accent)] selection:text-black overflow-x-clip">
@@ -1706,13 +1709,17 @@ export default function NexworkTechWebsite() {
                     {[
                       ["website", "Text & Design"],
                       ["enquiries", `Enquiries (${enquiries.length})`],
+                      ["reviews", `Reviews (${adminReviews.filter((r) => !r.featured).length} not on site)`],
                       ["projects", "Projects"],
                       ["owner", "About: Naam, Photo, Instagram"],
                                       ["security", "Password"],
                     ].map(([key, label]) => (
                       <button
                         key={key}
-                        onClick={() => setActiveAdminTab(key)}
+                        onClick={() => {
+                          setActiveAdminTab(key);
+                          if (key === "reviews") loadAdminData(); // naye reviews turant dikhein
+                        }}
                         className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                           activeAdminTab === key
                             ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950"
@@ -1783,12 +1790,12 @@ export default function NexworkTechWebsite() {
                         </div>
                       )}
 
-                      {reviews.length === 0 ? (
+                      {adminReviews.length === 0 ? (
                         <p className="text-sm text-slate-400 py-8 text-center">
                           No reviews submitted yet.
                         </p>
                       ) : (
-                        reviews.map((rev) => (
+                        adminReviews.map((rev) => (
                           <div
                             key={rev.id}
                             className={`p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
