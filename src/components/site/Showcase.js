@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEFS, TILES, PANELS } from "./art";
 import { safeLink } from "@/lib/content";
 
@@ -11,6 +11,14 @@ const CARD = "rounded-[10px] border border-white/20 p-7";
 const CTA = "inline-block px-7 py-3.5 rounded-full font-semibold";
 const GRAD = `${CTA} bg-gradient-to-r from-[#7e22ce] to-[var(--nx-accent)]`;
 
+// Mobile (899px tak) par hero wali wall heading ke neeche aati hai
+const MQ = "(max-width: 899px)";
+const useMobile = () => useSyncExternalStore(
+  (cb) => { const m = matchMedia(MQ); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); },
+  () => matchMedia(MQ).matches,
+  () => false
+);
+
 function Split({ heading, children }) {
   return (
     <section className="nx-split">
@@ -20,7 +28,7 @@ function Split({ heading, children }) {
   );
 }
 
-function Hero({ data, fallbackPhotos }) {
+function Hero({ data, fallbackPhotos, children }) {
   const photos = data.photos.filter(Boolean).length ? data.photos.filter(Boolean) : fallbackPhotos;
   const count = photos.length || 5;
   const [i, setI] = useState(0);
@@ -38,6 +46,7 @@ function Hero({ data, fallbackPhotos }) {
       </div>
       <div className="nx-copy">
         <h1>{data.title}</h1>
+        {children}
         <p className="text-slate-200 max-w-[58ch] leading-relaxed">{data.text}</p>
         <p className="text-sm text-slate-400"><b className="block text-[#f33] tracking-[3px]">{data.stars}</b>{data.ratingText}</p>
       </div>
@@ -59,7 +68,8 @@ function Clip({ src }) {
 }
 
 // Desktop: chhoti wall right side mein, text upar nikal jaane ke baad badi hoti hai (text kabhi nahi dhakta)
-// Mobile: har card scroll par side se andar aata hai
+// Mobile: wahi effect - heading ke neeche chhoti wall, scroll par badi
+// Hero ke baad na ho to: mobile par cards side se andar aate hain
 function Wall({ items, grow }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -69,22 +79,26 @@ function Wall({ items, grow }) {
     const move = () => {
       w.style.transform = "";
       if (reduce.matches) return;
-      if (grow && innerWidth >= 900) {
+      if (!grow) return;
+      if (innerWidth >= 900) {
         const d = w.offsetTop - 100;
         const copy = w.parentElement.querySelector(".nx-copy");
         const a = Math.max(0, copy.getBoundingClientRect().bottom + scrollY - 100);
         const s = 0.4 + 0.6 * clamp((scrollY - a) / Math.max(1, d - a));
         w.style.transform = `translateY(${Math.min(0, scrollY - d)}px) scale(${s})`;
+      } else {
+        const top = w.getBoundingClientRect().top + scrollY - 72;
+        w.style.transform = `scale(${0.7 + 0.3 * clamp(scrollY / Math.max(1, top))})`;
       }
     };
-    // Mobile: wall screen par aate hi cards left/right se andar aate hain
+    // Wall screen par aate hi cards left/right se andar aate hain
     let timer;
     const io = new IntersectionObserver(([e]) => {
       clearTimeout(timer);
       if (e.isIntersecting) timer = setTimeout(() => w.classList.remove("nx-wait"), 250);
       else w.classList.add("nx-wait");
     });
-    if (!reduce.matches && !(grow && innerWidth >= 900)) {
+    if (!reduce.matches && !grow) {
       w.classList.add("nx-wait");
       io.observe(w);
     }
@@ -139,9 +153,17 @@ function Reel({ data, tiles }) {
 
 export default function Showcase({ home, approved, fallbackPhotos }) {
   const shown = home.sections.filter((s) => s.show);
+  const mobile = useMobile();
   const view = {
-    hero: () => <Hero data={home.hero} fallbackPhotos={fallbackPhotos} />,
-    wall: (i) => <Wall items={home.wall} grow={shown[i - 1]?.id === "hero"} />,
+    hero: (i) => (
+      <Hero data={home.hero} fallbackPhotos={fallbackPhotos}>
+        {mobile && shown[i + 1]?.id === "wall" && <Wall items={home.wall} grow />}
+      </Hero>
+    ),
+    wall: (i) => {
+      const afterHero = shown[i - 1]?.id === "hero";
+      return mobile && afterHero ? null : <Wall items={home.wall} grow={afterHero} />;
+    },
     video: () => <Clip src={home.video.video} />,
     reel: () => <Reel data={home.reel} tiles={home.wall} />,
     panels: () => (

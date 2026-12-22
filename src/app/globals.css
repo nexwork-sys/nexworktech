@@ -153,8 +153,10 @@ body { background: #000; color: #fff; font-family: var(--font-sans); -webkit-fon
 
 /* ---------- Mobile: cards side se + bina gap ---------- */
 @media (max-width: 899px) {
-  .nx-hero { padding-bottom: 8px; gap: 20px; }
-  .nx-wall { row-gap: 10px; }
+  .nx-hero { padding-top: 24px; padding-bottom: 8px; gap: 20px; }
+  .nx-hero h1 { font-size: clamp(1.9rem, 8vw, 3.5rem); }
+  .nx-copy { gap: 16px; }
+  .nx-wall { row-gap: 10px; transform-origin: center; align-self: stretch; }
   .nx-tile { transition: translate .9s cubic-bezier(.2,.8,.2,1); }
   .nx-wait .nx-tile:nth-of-type(odd) { translate: -115% 0; }
   .nx-wait .nx-tile:nth-of-type(even) { translate: 115% 0; }
