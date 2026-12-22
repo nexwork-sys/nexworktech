@@ -43,6 +43,7 @@ import ServicesAdmin from "@/components/admin/ServicesAdmin";
 import ProjectsAdmin from "@/components/admin/ProjectsAdmin";
 import Showcase from "@/components/site/Showcase";
 import ContentAdmin from "@/components/admin/ContentAdmin";
+import RoboBuddy from "@/components/site/RoboBuddy";
 import { DEFAULT_CONTENT, cleanContent } from "@/lib/content";
 import { usePathname } from "next/navigation";
 
@@ -1558,6 +1559,8 @@ export default function NexworkTechWebsite() {
       </AnimatePresence>
       </div>
 
+      {!isAdminModalOpen && <RoboBuddy />}
+
       {/* 3. ADMIN LOGIN & DASHBOARD MODAL */}
       <AnimatePresence>
         {isAdminModalOpen && (
@@ -1565,13 +1568,13 @@ export default function NexworkTechWebsite() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+            className="nx-admin fixed inset-0 z-50 overflow-y-auto"
           >
             <motion.div
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 30, opacity: 0 }}
-              className="bg-[#111111] border border-white/15 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl"
+              className="w-full min-h-full p-4 sm:p-8 relative"
             >
               <button
                 onClick={() => setIsAdminModalOpen(false)}

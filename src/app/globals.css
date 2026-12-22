@@ -1,13 +1,7 @@
 @import "tailwindcss";
 
 /* ---------- NEXWORK TECH design tokens (black / orange) ---------- */
-@theme inline {
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-xl: 8px;
-  --radius-2xl: 10px;
-  --radius-3xl: 14px;
-
+@theme {
   --color-slate-50: #fafafa;
   --color-slate-100: #f2f2f2;
   --color-slate-200: #dddddd;
@@ -19,6 +13,14 @@
   --color-slate-800: #1b1b1b;
   --color-slate-900: #111111;
   --color-slate-950: #000000;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
 
   --color-cyan-200: #ffd2ad;
   --color-cyan-300: #ffa45c;
@@ -80,10 +82,11 @@ body { background: #000; color: #fff; font-family: var(--font-sans); -webkit-fon
 
 @media (max-width: 720px) {
   .nx-hero { min-height: 80vh; padding: 48px 18px 36px; }
+  .nx-hero:has(+ .nx-wall) { padding-top: 58vw; }
   .nx-hero h1 { font-size: 12vw; }
   .nx-row { grid-template-columns: 1fr; }
-  .nx-wall { grid-template-columns: 1fr; }
-  .nx-tile, .nx-tile:nth-of-type(even) { transform: none; }
+  .nx-wall { gap: 10px; padding: 0 18px; }
+  .nx-tile:hover { transform: none; }
   .nx-panel { grid-template-columns: 1fr; gap: 24px; }
   .nx-panel p { font-size: 1rem; margin-top: 14px; }
   .nx-panel svg { max-height: 42vh; }
@@ -97,3 +100,18 @@ body { background: #000; color: #fff; font-family: var(--font-sans); -webkit-fon
 .nx-slide b { white-space: pre-line; }
 @media (max-width: 720px) { .nx-split { grid-template-columns: 1fr; padding: 60px 18px; } }
 :root { --nx-accent: #ff7a1a; --nx-bg: #000; --nx-card: #0a0a0a; --nx-text: #fff; }
+
+/* ---------- Admin panel: full screen, light theme ---------- */
+.nx-admin {
+  color-scheme: light; background: #f4f6fa; color: #111827;
+  --nx-card: #ffffff; --nx-bg: #f4f6fa; --nx-text: #111827;
+  --color-white: #0f172a;
+  --color-slate-100: #1e293b; --color-slate-200: #1e293b; --color-slate-300: #334155; --color-slate-400: #475569;
+  --color-slate-500: #64748b; --color-slate-600: #94a3b8; --color-slate-700: #cbd5e1; --color-slate-800: #e2e8f0; --color-slate-900: #f1f5f9;
+  --color-amber-300: #92400e; --color-amber-400: #b45309; --color-emerald-300: #047857; --color-emerald-400: #047857;
+  --color-rose-300: #be123c; --color-rose-400: #be123c; --color-sky-300: #0369a1; --color-violet-300: #6d28d9;
+}
+.nx-admin .text-cyan-200, .nx-admin .text-cyan-300, .nx-admin .text-cyan-400 { color: #b84d00; }
+.nx-admin [class*="bg-[#1"], .nx-admin [class*="bg-[#0"] { background-color: #fff; }
+.nx-admin [class*="border-[#"] { border-color: #dbe0e8; }
+.nx-admin input:not([type="color"]):not([type="checkbox"]), .nx-admin textarea, .nx-admin select { background-color: #fff; border-color: #cbd5e1; color: #0f172a; }

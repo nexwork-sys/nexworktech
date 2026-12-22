@@ -28,13 +28,60 @@ function ImageField({ value, onChange }) {
   );
 }
 
+// Video sirf upload hota hai: browser se seedha Cloudinary (server ki size limit nahi lagti)
 function VideoField({ value, onChange }) {
+  const [pct, setPct] = useState(null);
+  const [err, setErr] = useState("");
+  const pick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setErr("");
+    if (!["video/mp4", "video/webm"].includes(file.type)) return setErr("Sirf MP4 ya WebM video chunein.");
+    if (file.size > 100 * 1024 * 1024) return setErr("Video 100MB se chhota hona chahiye.");
+    setPct(0);
+    try {
+      onChange(await uploadVideo(file, setPct));
+    } catch (e2) {
+      setErr(e2.message);
+    }
+    setPct(null);
+  };
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <input className={`${box} flex-1 min-w-40`} placeholder="Video URL" value={value} onChange={(e) => onChange(e.target.value)} />
-      <input type="file" accept="video/mp4,video/webm" className="text-xs text-slate-400" onChange={async (e) => { const f = e.target.files[0]; if (f) { const url = await upload(f); if (url) onChange(url); } }} />
+    <div className="space-y-2">
+      {value && <video key={value} src={value} controls muted playsInline preload="metadata" className="w-full max-w-md aspect-video rounded-xl bg-black" />}
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="px-4 py-2.5 rounded-xl bg-[var(--nx-accent)] text-black text-xs font-bold cursor-pointer">
+          {pct !== null ? `Uploading ${pct}%` : value ? "Change video" : "Upload video"}
+          <input type="file" accept="video/mp4,video/webm" className="sr-only" disabled={pct !== null} onChange={pick} />
+        </label>
+        {value && pct === null && <button type="button" onClick={() => onChange("")} className="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Remove video</button>}
+      </div>
+      <p className="text-[11px] text-slate-500">Upload ke baad neeche "Save Website" dabayein.</p>
+      {err && <p className="text-xs text-rose-400">{err}</p>}
     </div>
   );
+}
+
+async function uploadVideo(file, onProgress) {
+  const res = await fetch("/api/upload/sign", { method: "POST" });
+  const s = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(s.error || "Upload failed");
+  const form = new FormData();
+  for (const [k, v] of Object.entries({ file, api_key: s.apiKey, timestamp: s.timestamp, folder: s.folder, signature: s.signature })) form.append(k, v);
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", `https://api.cloudinary.com/v1_1/${s.cloudName}/video/upload`);
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
+    x.onload = () => {
+      let d = {};
+      try { d = JSON.parse(x.responseText); } catch {}
+      if (d.secure_url) resolve(d.secure_url);
+      else reject(new Error(d.error?.message || "Upload failed"));
+    };
+    x.onerror = () => reject(new Error("Network error, dobara try karein."));
+    x.send(form);
+  });
 }
 
 function Field({ name, value, onChange, template }) {
@@ -104,7 +151,7 @@ export default function ContentAdmin({ content, setContent, onSave, onReset, mes
         ))}
       </div>
       <Field name="" value={content[group]} template={DEFAULT_CONTENT[group]} onChange={(v) => setContent({ ...content, [group]: v })} />
-      <div className="sticky -bottom-6 sm:-bottom-8 z-10 bg-[#111111] border-t border-white/10 py-3 flex flex-wrap items-center gap-3">
+      <div className="sticky bottom-0 z-10 bg-[#111111] border-t border-white/10 py-3 flex flex-wrap items-center gap-3">
         <button type="button" onClick={onSave} className="px-6 py-2.5 rounded-xl bg-[var(--nx-accent)] text-black font-bold text-xs">Save Website</button>
         <button type="button" onClick={onReset} className="px-4 py-2.5 rounded-xl bg-white/10 text-xs">Reset everything to default</button>
         <span className="text-xs text-amber-300">{message}</span>

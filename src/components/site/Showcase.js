@@ -71,10 +71,13 @@ function Wall({ items, grow }) {
     const w = ref.current;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const move = () => {
-      if (!grow || reduce.matches || innerWidth < 720) { w.style.transform = ""; return; }
-      const d = w.offsetTop - 125;
+      if (!grow || reduce.matches) { w.style.transform = ""; return; }
+      // mobile par bhi desktop jaisa: chhoti wall side mein, scroll par badi
+      const small = innerWidth <= 720;
+      const min = small ? 0.52 : 0.3;
+      const d = w.offsetTop - (small ? 76 : 125);
       const p = Math.min(1, Math.max(0, scrollY / d));
-      w.style.transform = `translateY(${-(1 - p) * d}px) scale(${0.3 + 0.7 * p})`;
+      w.style.transform = `translateY(${-(1 - p) * d}px) scale(${min + (1 - min) * p})`;
     };
     addEventListener("scroll", move, { passive: true });
     addEventListener("resize", move);
