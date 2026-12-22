@@ -34,20 +34,13 @@ import {
   KeyRound,
   Users,
   Briefcase,
-<<<<<<< HEAD
-=======
-  Factory,
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
   Menu,
 } from "lucide-react";
 import { DEFAULT_GALLERY, DEFAULT_OWNER, DEFAULT_REVIEWS, DEFAULT_SERVICES, DEFAULT_PROJECTS } from "@/lib/defaults";
 import { SocialLinks } from "@/components/site/icons";
-import RemoteWorkModal from "@/components/site/RemoteWork";
 import PricingSection, { HowItWorks } from "@/components/site/PricingSection";
 import ServicesAdmin from "@/components/admin/ServicesAdmin";
 import ProjectsAdmin from "@/components/admin/ProjectsAdmin";
-import RemoteAdmin from "@/components/admin/RemoteAdmin";
-<<<<<<< HEAD
 import Showcase from "@/components/site/Showcase";
 import ContentAdmin from "@/components/admin/ContentAdmin";
 import { DEFAULT_CONTENT, cleanContent } from "@/lib/content";
@@ -56,30 +49,12 @@ import { usePathname } from "next/navigation";
 // --- HERO BACKGROUND SLIDES (IoT / Automation / AI) ---
 // Files public/hero/ me hain. Real photo lagani ho to usi naam se replace kar do.
 const NAV = ["home", "services", "livebot", "projects", "pricing", "about", "contact"];
-=======
-
-// --- HERO BACKGROUND SLIDES (IoT / Automation / AI) ---
-// Files public/hero/ me hain. Real photo lagani ho to usi naam se replace kar do.
-const HERO_BG_SLIDES = [
-  { id: "iot-bg", label: "AIoT Development", image: "/hero/iot-network.svg" },
-  { id: "auto-bg", label: "Automation Flows", image: "/hero/automation-flow.svg" },
-  { id: "ai-bg", label: "AI Automation", image: "/hero/ai-neural.svg" },
-  { id: "home-bg", label: "Smart Home", image: "/hero/smart-home.svg" },
-  { id: "plc-bg", label: "PLC & SCADA", image: "/builds/ind-plc-scada.svg" },
-];
-
-const NAV = [["home", "Home"], ["services", "Services"], ["livebot", "Live Bot"], ["projects", "Projects"], ["pricing", "Pricing"], ["about", "About"], ["contact", "Contact"]];
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
 // Service kind -> icon + rang (admin kind chunta hai: "ai" ya "aiot")
 const KIND_STYLE = {
   ai: { Icon: Bot, text: "text-cyan-400", gradient: "from-cyan-500/20 via-blue-500/5 to-transparent" },
   aiot: { Icon: Cpu, text: "text-emerald-400", gradient: "from-emerald-500/20 via-teal-500/5 to-transparent" },
-<<<<<<< HEAD
   web: { Icon: Globe, text: "text-amber-400", gradient: "from-amber-500/20 via-orange-500/5 to-transparent" },
-=======
-  industrial: { Icon: Factory, text: "text-amber-400", gradient: "from-amber-500/20 via-orange-500/5 to-transparent" },
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 };
 
 
@@ -252,11 +227,7 @@ function CuteWavingBot({ compact = false }) {
             scale: { delay: 1.25, type: "spring" },
             y: { delay: 1.3, duration: 1.8, repeat: Infinity, ease: "easeInOut" },
           }}
-<<<<<<< HEAD
           className="absolute -top-7 right-0 sm:-top-8 sm:-right-2 px-2 py-0.5 rounded-full bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-black text-[10px] sm:text-xs tracking-wide shadow-lg shadow-orange-500/40"
-=======
-          className="absolute -top-7 right-0 sm:-top-8 sm:-right-2 px-2 py-0.5 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-black text-[10px] sm:text-xs tracking-wide shadow-lg shadow-orange-500/40"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
         >
           Hi!
         </motion.div>
@@ -375,11 +346,7 @@ function CuteWavingBot({ compact = false }) {
 
 // --- REUSABLE BRAND WORDMARK ---
 function NexworkBrandWordmark({ compact = false, animateLetters = true }) {
-<<<<<<< HEAD
   const brandLetters = ["N", "E", "X", "W", "O", "R", "K", " ", "T", "E", "C", "H"];
-=======
-  const brandLetters = ["N", "E", "X", "W", "O", "R", "K", "T", "E", "C", "H"];
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -422,10 +389,7 @@ function NexworkBrandWordmark({ compact = false, animateLetters = true }) {
       }
     >
       {brandLetters.map((char, index) => {
-<<<<<<< HEAD
         if (char === " ") return <span key={index} className="w-[0.3em]" />;
-=======
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
         if (char === "X") {
           return (
             <motion.span
@@ -469,31 +433,12 @@ export default function NexworkTechWebsite() {
   const [showcaseFilter, setShowcaseFilter] = useState("All");
   const [isRemoteOpen, setIsRemoteOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-<<<<<<< HEAD
   const route = usePathname().slice(1) || "home";
-=======
-  const [route, setRoute] = useState("home");
-  useEffect(() => {
-    const sync = () => {
-      const h = window.location.hash.replace("#", "");
-      setRoute(NAV.some(([k]) => k === h) ? h : "home");
-      setMenuOpen(false);
-      window.scrollTo(0, 0);
-    };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
   const [owner, setOwner] = useState(DEFAULT_OWNER);
   const [reviews, setReviews] = useState(DEFAULT_REVIEWS);
   const [enquiries, setEnquiries] = useState([]);
 
   // 4-Photo Hero Background Slideshow State
-<<<<<<< HEAD
-=======
-  const [bgIndex, setBgIndex] = useState(0);
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
   // Live IoT Bot Interactive Preview Toggle
   const [showBotIframe, setShowBotIframe] = useState(false);
@@ -513,7 +458,6 @@ export default function NexworkTechWebsite() {
   const [ownerMsg, setOwnerMsg] = useState("");
   const [uploading, setUploading] = useState(false);
   const [loginError, setLoginError] = useState("");
-<<<<<<< HEAD
   const [activeAdminTab, setActiveAdminTab] = useState("website");
   const [content, setContent] = useState(DEFAULT_CONTENT);
   const [contentMsg, setContentMsg] = useState("");
@@ -524,9 +468,6 @@ export default function NexworkTechWebsite() {
     if (ok) setContent(data.content);
     setContentMsg(ok ? "✓ Saved. Website update ho gayi." : data.error || "Could not save");
   };
-=======
-  const [activeAdminTab, setActiveAdminTab] = useState("enquiries");
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
   const [enquiryForm, setEnquiryForm] = useState({
     name: "",
@@ -548,15 +489,6 @@ export default function NexworkTechWebsite() {
   const [adminReviewNotice, setAdminReviewNotice] = useState("");
 
   // Auto-change Hero Background across 4 work-related photos every 4 seconds
-<<<<<<< HEAD
-=======
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setBgIndex((prev) => (prev + 1) % HERO_BG_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
   // ---------- API helper ----------
   const call = async (url, method = "GET", body) => {
@@ -578,10 +510,7 @@ export default function NexworkTechWebsite() {
       if (data.projects) setProjects(data.projects);
       setOwner(data.owner?.name === "Ayaan Ahmad" ? DEFAULT_OWNER : { ...DEFAULT_OWNER, ...data.owner });
       setReviews(data.reviews);
-<<<<<<< HEAD
       setContent(cleanContent(data.content));
-=======
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
     } catch {}
   };
 
@@ -783,39 +712,23 @@ export default function NexworkTechWebsite() {
   const featuredReviews = reviews.filter((r) => r.featured);
 
   return (
-<<<<<<< HEAD
     <div style={{ "--nx-accent": content.theme.accentColor, "--nx-bg": content.theme.backgroundColor, "--nx-card": content.theme.cardColor, "--nx-text": content.theme.textColor }} className="min-h-screen bg-[var(--nx-bg)] text-[var(--nx-text)] font-sans selection:bg-[var(--nx-accent)] selection:text-black overflow-x-clip">
       <div className="lt">
       <header className="fixed top-0 left-0 right-0 z-40 bg-black border-b border-white/15">
         <div className="px-[18px] lg:px-[2vw] h-16 flex items-center justify-between">
-          <a href="/" className="font-extrabold tracking-wider text-[1.35rem] shrink-0 text-white" aria-label="Nexwork Tech home">
-            {content.brand.logoImage ? <img src={content.brand.logoImage} alt={content.brand.name} className="h-9 w-auto" /> : <>{content.brand.name} <span className="text-[var(--nx-accent)]">{content.brand.highlight}</span></>}
+          <a href="/" className="flex items-center gap-2.5 font-extrabold tracking-wider text-[1.35rem] shrink-0 text-white" aria-label="Nexwork Tech home">
+            <img src={content.brand.logoImage || "/logo/nx-mark.svg"} alt="" className="h-9 w-auto" />
+            <span>{content.brand.name} <span className="text-[var(--nx-accent)]">{content.brand.highlight}</span></span>
           </a>
           <nav className="hidden lg:flex items-center gap-[2.2vw] text-[0.95rem] text-slate-300">
             {NAV.filter((k) => content.menu[k].show).map((k) => (
               <a key={k} href={k === "home" ? "/" : `/${k}`} className={route === k ? "text-[var(--nx-accent)] font-semibold border-b-2 border-[var(--nx-accent)] pb-0.5" : "hover:text-[var(--nx-accent)] transition-colors"}>{content.menu[k].label}</a>
             ))}
-            {content.menu.remote.show && <button onClick={() => setIsRemoteOpen(true)} className="hover:text-[var(--nx-accent)] transition-colors">{content.menu.remote.label}</button>}
-=======
-    <div className="min-h-screen bg-[#F6F8FB] text-[#0B1F3A] font-sans selection:bg-[#FF7A1A] selection:text-[#0B1F3A] overflow-x-hidden">
-      <div className="lt">
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#ffffff] border-b border-[#D5DCE6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <a href="#home" className="font-extrabold tracking-wider text-lg shrink-0 text-[#0B1F3A]" aria-label="Nexwork Tech home">
-            NEXWORK<span className="text-[#FF7A1A]">TECH</span>
-          </a>
-          <nav className="hidden lg:flex items-center gap-7 text-sm text-slate-300">
-            {NAV.map(([k, l]) => (
-              <a key={k} href={`#${k}`} className={route === k ? "text-[#FF7A1A] font-semibold border-b-2 border-[#FF7A1A] pb-0.5" : "hover:text-[#FF7A1A] transition-colors"}>{l}</a>
-            ))}
-            <button onClick={() => setIsRemoteOpen(true)} className="hover:text-[#FF7A1A] transition-colors">Remote Work</button>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </nav>
           <button
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={menuOpen}
-<<<<<<< HEAD
             className="lg:hidden p-2.5 rounded-full border border-[#333333]"
           >
             {menuOpen ? <X className="w-4 h-4 text-[var(--nx-accent)]" /> : <Menu className="w-4 h-4 text-[var(--nx-accent)]" />}
@@ -826,139 +739,14 @@ export default function NexworkTechWebsite() {
             {NAV.filter((k) => content.menu[k].show).map((k) => (
               <a key={k} href={k === "home" ? "/" : `/${k}`} className="py-3 border-b border-[#222222]">{content.menu[k].label}</a>
             ))}
-            {content.menu.remote.show && <button onClick={() => { setMenuOpen(false); setIsRemoteOpen(true); }} className="py-3 text-left">{content.menu.remote.label}</button>}
-=======
-            className="lg:hidden p-2.5 rounded-full border border-[#D5DCE6]"
-          >
-            {menuOpen ? <X className="w-4 h-4 text-[#FF7A1A]" /> : <Menu className="w-4 h-4 text-[#FF7A1A]" />}
-          </button>
-        </div>
-        {menuOpen && (
-          <nav className="lg:hidden border-t border-[#D5DCE6] bg-[#ffffff] px-4 py-2 flex flex-col text-sm text-slate-300">
-            {NAV.map(([k, l]) => (
-              <a key={k} href={`#${k}`} className="py-3 border-b border-[#EEF2F7]">{l}</a>
-            ))}
-            <button onClick={() => { setMenuOpen(false); setIsRemoteOpen(true); }} className="py-3 text-left">Remote Work</button>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </nav>
         )}
       </header>
 
       {/* ================= HERO SECTION WITH 4 AUTO-CHANGING BACKGROUND PHOTOS ================= */}
-<<<<<<< HEAD
       {route === "home" && <Showcase home={content.home} approved={featuredReviews} fallbackPhotos={[1, 2, 3, 4, 5].map((n) => owner[`hero${n}`]).filter(Boolean)} />}
 
       {route === "services" && (<div className="nx-pg pt-16">
-=======
-      {route === "home" && (<>
-      <section className="relative min-h-[88vh] flex flex-col justify-center items-center pt-28 pb-16 px-6 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-[#F6F8FB]">
-          <AnimatePresence mode="sync">
-            <motion.img
-              key={HERO_BG_SLIDES[bgIndex].id}
-              src={HERO_BG_SLIDES[bgIndex].image}
-              alt={HERO_BG_SLIDES[bgIndex].label}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.3 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.2, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
-          </AnimatePresence>
-          <div className="absolute inset-0 bg-[#ffffff]/35" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#F6F8FB]" />
-        </div>
-
-        <div className="relative z-10 text-center max-w-4xl mx-auto my-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ffffff] border border-[#D5DCE6] text-[#C2570C] text-[10px] sm:text-xs font-semibold tracking-wide mb-8">
-            <Sparkles className="w-3.5 h-3.5" />
-            AI AUTOMATION • AIoT • INDUSTRIAL AUTOMATION
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#0B1F3A]">
-            Innovate. <span className="text-[#FF7A1A]">Automate.</span> Transform.
-          </h1>
-
-          <p className="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mt-6 mb-10">
-            Smart AI automation, connected AIoT devices and PLC &amp; SCADA systems for small businesses and factories, at prices you can afford.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => setIsEnquiryOpen(true)}
-              className="px-8 py-4 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-[#0B1F3A] font-bold text-sm flex items-center gap-2 transition-colors"
-            >
-              Start Your Project <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href="#livebot"
-              className="px-8 py-4 rounded-full bg-[#ffffff] hover:border-[#FF7A1A] border border-[#D5DCE6] text-[#0B1F3A] font-semibold text-sm transition-colors flex items-center gap-2"
-            >
-              <Home className="w-4 h-4 text-[#FF7A1A]" /> Test Home Control Bot
-            </a>
-          </div>
-        </div>
-
-        <div className="relative z-10 mt-14 flex flex-wrap items-center justify-center gap-2.5">
-          {HERO_BG_SLIDES.map((slide, idx) => {
-            const active = idx === bgIndex;
-            return (
-              <button
-                key={slide.id}
-                onClick={() => setBgIndex(idx)}
-                className={`px-3.5 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase transition-colors border ${
-                  active ? "bg-[#FF7A1A] border-[#FF7A1A] text-[#0B1F3A]" : "bg-[#ffffff] border-[#D5DCE6] text-slate-400 hover:border-[#FF7A1A]"
-                }`}
-              >
-                {slide.label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* CLEAN PILLARS BAR (AI, AIoT) */}
-      <section className="px-6 pt-10 max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-6 p-4 sm:p-6 rounded-2xl bg-[#ffffff] border border-[#D5DCE6]"
-        >
-          <div className="text-center p-4">
-            <p className="text-2xl sm:text-3xl font-black text-cyan-400">AI Automation</p>
-            <p className="text-xs text-slate-400 mt-1 uppercase tracking-widest">Smart Solutions with AI</p>
-          </div>
-          <div className="text-center p-4 border-t sm:border-t-0 sm:border-l border-white/10">
-            <p className="text-2xl sm:text-3xl font-black text-cyan-400">AIoT</p>
-            <p className="text-xs text-slate-400 mt-1 uppercase tracking-widest">Smart Devices, Smart Life</p>
-          </div>
-          <div className="text-center p-4 border-t sm:border-t-0 sm:border-l border-white/10">
-            <p className="text-2xl sm:text-3xl font-black text-cyan-400">Industrial Automation</p>
-            <p className="text-xs text-slate-400 mt-1 uppercase tracking-widest">Electrical • PLC • SCADA</p>
-          </div>
-        </motion.div>
-
-        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-[#D5DCE6] bg-[#D5DCE6]">
-          {[
-            ["Udyam Registered", "UDYAM-UP-75-0216164"],
-            ["Based in Varanasi", "Lahurabir, Uttar Pradesh"],
-            [`${projects.length} live projects`, "Websites, apps and ERP"],
-            ["Monthly or yearly", "Pay your way"],
-          ].map(([a, b]) => (
-            <div key={a} className="bg-[#ffffff] px-4 py-4 text-center">
-              <p className="text-sm font-bold text-white">{a}</p>
-              <p className="text-[11px] text-slate-400 mt-0.5">{b}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <HowItWorks />
-      </>)}
-
-      {route === "services" && (<div className="pt-16">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
       {/* CORE SERVICES SECTION (admin se edit hota hai) + SHOWCASE neeche */}
       <section id="services" className="py-24 px-6 max-w-7xl mx-auto relative z-10">
         <motion.div
@@ -969,17 +757,10 @@ export default function NexworkTechWebsite() {
           className="mb-16"
         >
           <p className="text-xs uppercase tracking-[0.3em] text-cyan-400 font-semibold mb-2">
-<<<<<<< HEAD
             {content.pages.services.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">
             {content.pages.services.heading}
-=======
-            WHAT WE ENGINEER
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">
-            Our Services
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </h2>
         </motion.div>
 
@@ -995,11 +776,7 @@ export default function NexworkTechWebsite() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 whileHover={{ y: -8 }}
-<<<<<<< HEAD
                 className={`p-8 rounded-2xl bg-[var(--nx-card)] border border-[#333333] hover:border-[var(--nx-accent)] transition-all flex flex-col justify-between`}
-=======
-                className={`p-8 rounded-2xl bg-[#ffffff] border border-[#D5DCE6] hover:border-[#FF7A1A] transition-all flex flex-col justify-between`}
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -1029,11 +806,7 @@ export default function NexworkTechWebsite() {
                     setEnquiryForm((prev) => ({ ...prev, service: srv.title }));
                     setIsEnquiryOpen(true);
                   }}
-<<<<<<< HEAD
                   className="w-full py-3 rounded-xl bg-white/5 hover:bg-[var(--nx-accent)] hover:text-slate-950 border border-white/10 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
-=======
-                  className="w-full py-3 rounded-xl bg-white/5 hover:bg-[#FF7A1A] hover:text-slate-950 border border-white/10 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                 >
                   Enquire for {srv.title} <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1048,15 +821,9 @@ export default function NexworkTechWebsite() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.3em] text-cyan-400 font-semibold mb-2">
-<<<<<<< HEAD
                   {content.pages.services.showcaseEyebrow}
                 </p>
                 <h3 className="text-2xl sm:text-4xl font-bold tracking-tight">{content.pages.services.showcaseHeading}</h3>
-=======
-                  SERVICE SHOWCASE
-                </p>
-                <h3 className="text-2xl sm:text-4xl font-bold tracking-tight">Featured Builds</h3>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               </div>
               <div className="flex flex-wrap gap-2">
                 {showcaseTabs.map((t) => (
@@ -1065,11 +832,7 @@ export default function NexworkTechWebsite() {
                     onClick={() => setShowcaseFilter(t)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
                       showcaseFilter === t
-<<<<<<< HEAD
                         ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 border-cyan-400"
-=======
-                        ? "bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 border-cyan-400"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                         : "bg-white/5 text-slate-300 border-white/10 hover:text-white"
                     }`}
                   >
@@ -1087,15 +850,9 @@ export default function NexworkTechWebsite() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.1 }}
-<<<<<<< HEAD
                   className="group rounded-2xl overflow-hidden bg-[var(--nx-card)] border border-[#333333] hover:border-[var(--nx-accent)] transition-all flex flex-col"
                 >
                   <div className="relative aspect-[900/560] overflow-hidden bg-[#000000]">
-=======
-                  className="group rounded-2xl overflow-hidden bg-[#ffffff] border border-[#D5DCE6] hover:border-[#FF7A1A] transition-all flex flex-col"
-                >
-                  <div className="relative aspect-[900/560] overflow-hidden bg-[#F6F8FB]">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                     <img
                       src={item.image}
                       alt={item.title}
@@ -1103,11 +860,7 @@ export default function NexworkTechWebsite() {
                     />
                   </div>
                   <div className="p-6">
-<<<<<<< HEAD
                     <span className="inline-block mb-2 px-2.5 py-0.5 rounded-full bg-[var(--nx-accent)]/10 text-[11px] font-semibold text-cyan-400">
-=======
-                    <span className="inline-block mb-2 px-2.5 py-0.5 rounded-full bg-[#FF7A1A]/10 text-[11px] font-semibold text-cyan-400">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                       {item.category}
                     </span>
                     <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
@@ -1122,11 +875,7 @@ export default function NexworkTechWebsite() {
 
       </div>)}
 
-<<<<<<< HEAD
       {route === "livebot" && (<div className="nx-pg pt-16">
-=======
-      {route === "livebot" && (<div className="pt-16">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
       {/* ================= DEDICATED LIVE IOT HOME CONTROL BOT SECTION ================= */}
       <section id="live-bot" className="py-20 px-6 max-w-7xl mx-auto relative z-10">
         <motion.div
@@ -1134,11 +883,7 @@ export default function NexworkTechWebsite() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-<<<<<<< HEAD
           className="relative rounded-2xl overflow-hidden border border-[#333333] bg-[var(--nx-card)] p-8 sm:p-12"
-=======
-          className="relative rounded-2xl overflow-hidden border border-[#D5DCE6] bg-[#ffffff] p-8 sm:p-12"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
         >
           {/* Decorative Ambient Glow */}
                     
@@ -1147,7 +892,6 @@ export default function NexworkTechWebsite() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wider uppercase">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-<<<<<<< HEAD
                 {content.pages.livebot.badge}
               </div>
 
@@ -1155,60 +899,31 @@ export default function NexworkTechWebsite() {
                 {content.pages.livebot.heading}{" "}
                 <span className="text-cyan-400">
                   {content.pages.livebot.highlight}
-=======
-                LIVE INTERACTIVE SANDBOX • TRY IT NOW
-              </div>
-
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-                NEXWORKTECH{" "}
-                <span className="text-cyan-400">
-                  Smart Home IoT Bot
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                 </span>
               </h2>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-<<<<<<< HEAD
                 {content.pages.livebot.text}
-=======
-                This is our live IoT automation bot that controls all the devices and appliances in a home in real time. Click the button below to test it live right here!
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               </p>
 
               {/* Smart Home Features Controlled by the Bot */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-<<<<<<< HEAD
                 <div className="p-3.5 rounded-2xl bg-[#000000] border border-[#333333] text-center">
-=======
-                <div className="p-3.5 rounded-2xl bg-[#F6F8FB] border border-[#D5DCE6] text-center">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <Lightbulb className="w-5 h-5 text-amber-400 mx-auto mb-1.5" />
                   <p className="text-xs font-bold text-white">Smart Lights</p>
                   <p className="text-[10px] text-slate-400">Instant ON/OFF</p>
                 </div>
-<<<<<<< HEAD
                 <div className="p-3.5 rounded-2xl bg-[#000000] border border-[#333333] text-center">
-=======
-                <div className="p-3.5 rounded-2xl bg-[#F6F8FB] border border-[#D5DCE6] text-center">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <Fan className="w-5 h-5 text-cyan-400 mx-auto mb-1.5" />
                   <p className="text-xs font-bold text-white">Fans & AC</p>
                   <p className="text-[10px] text-slate-400">Climate Control</p>
                 </div>
-<<<<<<< HEAD
                 <div className="p-3.5 rounded-2xl bg-[#000000] border border-[#333333] text-center">
-=======
-                <div className="p-3.5 rounded-2xl bg-[#F6F8FB] border border-[#D5DCE6] text-center">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <ShieldCheck className="w-5 h-5 text-emerald-400 mx-auto mb-1.5" />
                   <p className="text-xs font-bold text-white">Home Security</p>
                   <p className="text-[10px] text-slate-400">Smart Locks & Alerts</p>
                 </div>
-<<<<<<< HEAD
                 <div className="p-3.5 rounded-2xl bg-[#000000] border border-[#333333] text-center">
-=======
-                <div className="p-3.5 rounded-2xl bg-[#F6F8FB] border border-[#D5DCE6] text-center">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <Wifi className="w-5 h-5 text-purple-400 mx-auto mb-1.5" />
                   <p className="text-xs font-bold text-white">Cloud Sync</p>
                   <p className="text-[10px] text-slate-400">Zero-Latency IoT</p>
@@ -1223,11 +938,7 @@ export default function NexworkTechWebsite() {
                     href={/^https?:\/\//i.test(owner.whatsapp) ? owner.whatsapp : `https://wa.me/${owner.whatsapp.replace(/\D/g, "")}?text=status`}
                     target="_blank"
                     rel="noopener noreferrer"
-<<<<<<< HEAD
                     className="px-7 py-4 rounded-full bg-[var(--nx-accent)] text-slate-950 font-bold text-sm flex items-center gap-2.5 hover:scale-105 transition-transform"
-=======
-                    className="px-7 py-4 rounded-full bg-[#FF7A1A] text-slate-950 font-bold text-sm flex items-center gap-2.5 hover:scale-105 transition-transform"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   >
                     <span>Control on WhatsApp</span>
                     <ExternalLink className="w-4 h-4" />
@@ -1236,11 +947,7 @@ export default function NexworkTechWebsite() {
 
                 <button
                   onClick={() => setShowBotIframe((prev) => !prev)}
-<<<<<<< HEAD
                   className="px-6 py-4 rounded-full bg-[var(--nx-card)] hover:border-[var(--nx-accent)] border border-[#333333] text-white font-semibold text-sm flex items-center gap-2 transition-all"
-=======
-                  className="px-6 py-4 rounded-full bg-[#ffffff] hover:border-[#FF7A1A] border border-[#D5DCE6] text-white font-semibold text-sm flex items-center gap-2 transition-all"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                 >
                   <Terminal className="w-4 h-4 text-emerald-400" />
                   <span>{showBotIframe ? "Close Inline Console" : "Test Right Here"}</span>
@@ -1250,11 +957,7 @@ export default function NexworkTechWebsite() {
 
             {/* Right Side: Interactive Bot Status Terminal Card */}
             <div className="lg:col-span-5">
-<<<<<<< HEAD
               <div className="dk rounded-2xl bg-[var(--nx-card)] border border-[#333333] p-6 space-y-4">
-=======
-              <div className="dk rounded-2xl bg-[#0A1628] border border-[#243955] p-6 space-y-4">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-rose-500" />
@@ -1271,11 +974,7 @@ export default function NexworkTechWebsite() {
 
                 <div className="space-y-3 font-mono text-xs">
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-slate-300">
-<<<<<<< HEAD
                     <span className="text-emerald-400 font-bold">&gt; SYSTEM:</span> NEXWORK TECH Home Controller v2.4 Ready
-=======
-                    <span className="text-emerald-400 font-bold">&gt; SYSTEM:</span> NEXWORKTECH Home Controller v2.4 Ready
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-slate-300">
                     <span className="text-cyan-400 font-bold">&gt; DEVICES:</span> Living Room Lights, Ceiling Fan, Main Gate, Smart Plugs Connected
@@ -1299,11 +998,7 @@ export default function NexworkTechWebsite() {
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-semibold text-emerald-400">
-<<<<<<< HEAD
                     ● Live Embedded Preview — NEXWORK TECH IoT Home Bot
-=======
-                    ● Live Embedded Preview — NEXWORKTECH IoT Home Bot
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   </span>
                 </div>
                 <div className="rounded-2xl overflow-hidden border border-white/15 bg-black h-[70vh] min-h-[440px] max-h-[720px]">
@@ -1315,11 +1010,7 @@ export default function NexworkTechWebsite() {
                         e.currentTarget.contentWindow?.startVoice?.();
                       } catch {}
                     }}
-<<<<<<< HEAD
                     title="NEXWORK TECH Smart Home IoT Bot"
-=======
-                    title="NEXWORKTECH Smart Home IoT Bot"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                     className="w-full h-full border-0"
                   />
                 </div>
@@ -1331,28 +1022,16 @@ export default function NexworkTechWebsite() {
 
       </div>)}
 
-<<<<<<< HEAD
       {route === "projects" && (<div className="nx-pg pt-16">
-=======
-      {route === "projects" && (<div className="pt-16">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
       {/* PROJECTS (admin image + link + description lagata hai) */}
       <section id="projects" className="py-24 px-6 max-w-7xl mx-auto relative z-10">
         <div className="mb-14">
           <p className="text-xs uppercase tracking-[0.3em] text-cyan-400 font-semibold mb-2">
-<<<<<<< HEAD
             {content.pages.projects.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">{content.pages.projects.heading}</h2>
           <p className="text-sm text-slate-400 mt-3 max-w-xl">
             {content.pages.projects.text}
-=======
-            LIVE & DELIVERED
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">Client Projects</h2>
-          <p className="text-sm text-slate-400 mt-3 max-w-xl">
-            Websites and apps we built and delivered for clients — details and live links below.
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </p>
         </div>
 
@@ -1363,19 +1042,11 @@ export default function NexworkTechWebsite() {
             {projects.map((pr) => (
               <div
                 key={pr.id}
-<<<<<<< HEAD
                 className="rounded-2xl overflow-hidden bg-[var(--nx-card)] border border-[#333333] hover:border-[var(--nx-accent)] transition-all flex flex-col"
               >
                 {pr.images?.length > 0 && (
                   <div
                     className="relative grid gap-1 h-44 sm:h-52 overflow-hidden bg-gradient-to-br from-[#111111] to-[#1f1f1f]"
-=======
-                className="rounded-2xl overflow-hidden bg-[#ffffff] border border-[#D5DCE6] hover:border-[#FF7A1A] transition-all flex flex-col"
-              >
-                {pr.images?.length > 0 && (
-                  <div
-                    className="relative grid gap-1 h-44 sm:h-52 overflow-hidden bg-gradient-to-br from-[#0B1F3A] to-[#0F3057]"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                     style={{ gridTemplateColumns: `repeat(${Math.min(pr.images.length, 3)}, minmax(0, 1fr))` }}
                   >
                     <span aria-hidden className="absolute inset-0 flex items-center justify-center text-5xl font-black tracking-tight text-[#ffffff]/10 select-none">
@@ -1394,11 +1065,7 @@ export default function NexworkTechWebsite() {
                   </div>
                 )}
                 <div className="p-6 flex-1 flex flex-col">
-<<<<<<< HEAD
                   {pr.tag && <p className="text-xs font-bold uppercase tracking-wider text-[var(--nx-accent)]">{pr.tag}</p>}
-=======
-                  {pr.tag && <p className="text-xs font-bold uppercase tracking-wider text-[#C2570C]">{pr.tag}</p>}
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">{pr.name}</h3>
                   {pr.description && <p className="text-sm text-slate-400 leading-relaxed mt-2">{pr.description}</p>}
                   {pr.stats?.length > 0 && (
@@ -1415,11 +1082,7 @@ export default function NexworkTechWebsite() {
                       href={pr.url}
                       target="_blank"
                       rel="noopener noreferrer"
-<<<<<<< HEAD
                       className="mt-6 inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-full bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs"
-=======
-                      className="mt-6 inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                     >
                       Visit Project <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -1432,7 +1095,6 @@ export default function NexworkTechWebsite() {
       </section>
       </div>)}
 
-<<<<<<< HEAD
       {route === "pricing" && (<div className="nx-pg pt-16">
       <PricingSection data={content.pricing} onQuote={(svc) => { setEnquiryForm((prev) => ({ ...prev, service: svc })); setIsEnquiryOpen(true); }} />
       <HowItWorks data={content.pricing} />
@@ -1443,25 +1105,10 @@ export default function NexworkTechWebsite() {
       <section id="founder" className="pt-16 pb-6 px-6 max-w-5xl mx-auto relative z-10">
         <p className="text-xs uppercase tracking-[0.3em] font-semibold mb-2 text-cyan-400">{content.pages.about.eyebrow}</p>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">{content.pages.about.heading}</h2>
-        <p className="text-slate-400 max-w-2xl mb-8">{content.pages.about.text}</p>
+        <p className="text-slate-300 leading-relaxed whitespace-pre-line mb-10">{content.pages.about.text}</p>
         <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-8 items-center rounded-2xl bg-[var(--nx-card)] border border-[#333333] p-8">
           <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full p-1 bg-[var(--nx-accent)]">
             <img src={owner.photo} alt={owner.name} className="w-full h-full object-cover object-top rounded-full bg-[var(--nx-card)]" />
-=======
-      {route === "pricing" && (<div className="pt-16">
-      <PricingSection onQuote={(svc) => { setEnquiryForm((prev) => ({ ...prev, service: svc })); setIsEnquiryOpen(true); }} />
-      </div>)}
-
-      {route === "about" && (<div className="pt-16">
-      {/* ABOUT: founder profile (was the Owner drawer) + remote work */}
-      <section id="founder" className="pt-16 pb-6 px-6 max-w-5xl mx-auto relative z-10">
-        <p className="text-xs uppercase tracking-[0.3em] font-semibold mb-2 text-cyan-400">ABOUT US</p>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">About Nexwork Tech</h2>
-        <p className="text-slate-400 max-w-2xl mb-8">Based in Varanasi, we build AI automation, connected AIoT devices and industrial automation for small businesses and factories.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-8 items-center rounded-2xl bg-[#ffffff] border border-[#D5DCE6] p-8">
-          <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full p-1 bg-[#FF7A1A]">
-            <img src={owner.photo} alt={owner.name} className="w-full h-full object-cover object-top rounded-full bg-[#ffffff]" />
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </div>
           <div>
             <p className="text-xs font-semibold text-cyan-400">{owner.role}</p>
@@ -1469,13 +1116,8 @@ export default function NexworkTechWebsite() {
             <p className="text-sm text-slate-300 mt-1">{owner.experience}</p>
             <p className="text-sm text-slate-400 leading-relaxed mt-4">{owner.bio}</p>
             <div className="flex flex-wrap gap-2 mt-5">
-<<<<<<< HEAD
               {content.pages.about.tags.map((t) => (
                 <span key={t} className="px-3.5 py-1.5 rounded-full bg-[var(--nx-accent)]/10 border border-[var(--nx-accent)]/30 text-xs font-semibold text-cyan-300">
-=======
-              {["AI Automation", "AIoT", "Industrial Automation"].map((t) => (
-                <span key={t} className="px-3.5 py-1.5 rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 text-xs font-semibold text-cyan-300">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   {t}
                 </span>
               ))}
@@ -1485,51 +1127,13 @@ export default function NexworkTechWebsite() {
               <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-cyan-400" /><span>{owner.phone}</span></div>
               <div className="flex items-center gap-2"><Globe className="w-4 h-4 text-cyan-400" /><span>{owner.location}</span></div>
             </div>
-            <SocialLinks owner={owner} className="mt-5" />
+            <SocialLinks owner={{ ...owner, instagram: owner.instagram || "instagram.com" }} className="mt-5" />
           </div>
         </div>
       </section>
 
-      {/* REMOTE WORK — "kaam dena hai ya kaam chahiye?" */}
-      <section id="remote" className="py-20 px-6 max-w-5xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-<<<<<<< HEAD
-          className="rounded-2xl border border-[#333333] bg-[var(--nx-card)] p-8 sm:p-12 text-center"
-        >
-          <Briefcase className="w-10 h-10 text-cyan-400 mx-auto mb-4" />
-          <h2 className="text-3xl sm:text-4xl font-black text-white">{content.pages.about.remoteHeading}</h2>
-          <p className="text-sm text-slate-300 max-w-xl mx-auto mt-3 leading-relaxed">
-            {content.pages.about.remoteText}
-          </p>
-          <button
-            onClick={() => setIsRemoteOpen(true)}
-            className="mt-7 px-8 py-4 rounded-full bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm inline-flex items-center gap-2 hover:scale-105 transition-transform"
-          >
-            {content.pages.about.remoteButton} <ArrowRight className="w-4 h-4" />
-=======
-          className="rounded-2xl border border-[#D5DCE6] bg-[#ffffff] p-8 sm:p-12 text-center"
-        >
-          <Briefcase className="w-10 h-10 text-cyan-400 mx-auto mb-4" />
-          <h2 className="text-3xl sm:text-4xl font-black text-white">Remote Work</h2>
-          <p className="text-sm text-slate-300 max-w-xl mx-auto mt-3 leading-relaxed">
-            Want to hire us, or looking for work? Send us your project, or browse the work we have posted
-            (with rate and description) and show your interest.
-          </p>
-          <button
-            onClick={() => setIsRemoteOpen(true)}
-            className="mt-7 px-8 py-4 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm inline-flex items-center gap-2 hover:scale-105 transition-transform"
-          >
-            Start Remote Work <ArrowRight className="w-4 h-4" />
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
-          </button>
-        </motion.div>
-      </section>
       </div>)}
 
-<<<<<<< HEAD
       {route === "contact" && (<div className="nx-pg pt-16">
       <section id="contact" className="pt-16 pb-4 px-6 max-w-5xl mx-auto relative z-10">
         <p className="text-xs uppercase tracking-[0.3em] font-semibold mb-2 text-cyan-400">{content.pages.contact.eyebrow}</p>
@@ -1552,30 +1156,6 @@ export default function NexworkTechWebsite() {
       </section>
       {/* ================= CLIENT REVIEWS ================= */}
       <section id="reviews" className="py-16 px-6 max-w-7xl mx-auto relative z-10 border-t border-[#333333]">
-=======
-      {route === "contact" && (<div className="pt-16">
-      <section id="contact" className="pt-16 pb-4 px-6 max-w-5xl mx-auto relative z-10">
-        <p className="text-xs uppercase tracking-[0.3em] font-semibold mb-2 text-cyan-400">CONTACT</p>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Let&apos;s talk about your project</h2>
-        <p className="text-slate-400 max-w-2xl mb-8">Message us on WhatsApp for a free demo, or send an enquiry and we will call you back.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <a href={`mailto:${owner.email}`} className="rounded-2xl bg-[#ffffff] border border-[#D5DCE6] hover:border-[#FF7A1A] p-5 transition-colors">
-            <Mail className="w-5 h-5 text-cyan-400 mb-2" /><p className="text-xs text-slate-400">Email</p><p className="text-sm font-semibold break-all">{owner.email}</p>
-          </a>
-          <div className="rounded-2xl bg-[#ffffff] border border-[#D5DCE6] p-5">
-            <Phone className="w-5 h-5 text-cyan-400 mb-2" /><p className="text-xs text-slate-400">Phone / WhatsApp</p><p className="text-sm font-semibold">{owner.phone}</p>
-          </div>
-          <div className="rounded-2xl bg-[#ffffff] border border-[#D5DCE6] p-5">
-            <Globe className="w-5 h-5 text-cyan-400 mb-2" /><p className="text-xs text-slate-400">Address</p><p className="text-sm font-semibold">C26/50A, Baag Kanhaiya Lal, Kabeer Road, Lahurabir, Varanasi 221001</p>
-          </div>
-        </div>
-        <button onClick={() => setIsEnquiryOpen(true)} className="mt-6 px-8 py-4 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-[#0B1F3A] font-bold text-sm inline-flex items-center gap-2 transition-colors">
-          Send an Enquiry <ArrowRight className="w-4 h-4" />
-        </button>
-      </section>
-      {/* ================= CLIENT REVIEWS ================= */}
-      <section id="reviews" className="py-16 px-6 max-w-7xl mx-auto relative z-10 border-t border-[#D5DCE6]">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -1583,7 +1163,6 @@ export default function NexworkTechWebsite() {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs font-bold tracking-widest uppercase mb-4">
-<<<<<<< HEAD
             <Award className="w-3.5 h-3.5" /> {content.pages.reviews.badge}
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
@@ -1594,18 +1173,6 @@ export default function NexworkTechWebsite() {
           </h2>
           <p className="text-sm text-slate-400 mt-3">
             {content.pages.reviews.text}
-=======
-            <Award className="w-3.5 h-3.5" /> VERIFIED CLIENT FEEDBACK
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            What People Say About{" "}
-            <span className="text-[#FF7A1A]">
-              NEXWORKTECH
-            </span>
-          </h2>
-          <p className="text-sm text-slate-400 mt-3">
-            Selected reviews from our clients and bot testers — you can also submit your own review below.
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </p>
         </motion.div>
 
@@ -1619,11 +1186,7 @@ export default function NexworkTechWebsite() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-<<<<<<< HEAD
                 className="relative p-8 sm:p-9 rounded-2xl bg-[var(--nx-card)] border border-[#333333] hover:border-[var(--nx-accent)] flex flex-col justify-between transition-all"
-=======
-                className="relative p-8 sm:p-9 rounded-2xl bg-[#ffffff] border border-[#D5DCE6] hover:border-[#FF7A1A] flex flex-col justify-between transition-all"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -1671,22 +1234,14 @@ export default function NexworkTechWebsite() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-<<<<<<< HEAD
           className="max-w-3xl mx-auto p-8 sm:p-10 rounded-2xl bg-[var(--nx-card)] border border-[#333333]"
-=======
-          className="max-w-3xl mx-auto p-8 sm:p-10 rounded-2xl bg-[#ffffff] border border-[#D5DCE6]"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
         >
           <div className="mb-6">
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
               SHARE YOUR EXPERIENCE
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-<<<<<<< HEAD
               {content.pages.reviews.formHeading}
-=======
-              Write a Review
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             </h3>
             <p className="text-xs text-slate-400 mt-1">
               Enter your name and email to submit a review. It will appear here once the admin approves it.
@@ -1749,11 +1304,7 @@ export default function NexworkTechWebsite() {
                     onChange={(e) =>
                       setReviewForm({ ...reviewForm, service: e.target.value })
                     }
-<<<<<<< HEAD
                     className="w-full px-4 py-3 rounded-xl bg-[var(--nx-card)] border border-white/15 text-sm text-white focus:border-[var(--nx-accent)] outline-none"
-=======
-                    className="w-full px-4 py-3 rounded-xl bg-[#ffffff] border border-white/15 text-sm text-white focus:border-[#FF7A1A] outline-none"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   >
                     <option value="IoT Home Control Bot">IoT Home Control Bot</option>
                     {services.map((sv) => (
@@ -1796,11 +1347,7 @@ export default function NexworkTechWebsite() {
                 <textarea
                   rows={3}
                   required
-<<<<<<< HEAD
                   placeholder="Share your experience with NEXWORK TECH or our IoT Home Bot..."
-=======
-                  placeholder="Share your experience with NEXWORKTECH or our IoT Home Bot..."
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   value={reviewForm.comment}
                   onChange={(e) =>
                     setReviewForm({ ...reviewForm, comment: e.target.value })
@@ -1811,11 +1358,7 @@ export default function NexworkTechWebsite() {
 
               <button
                 type="submit"
-<<<<<<< HEAD
                 className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 hover:scale-105 transition-transform"
-=======
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 hover:scale-105 transition-transform"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               >
                 <Send className="w-4 h-4" /> Submit Review
               </button>
@@ -1826,65 +1369,35 @@ export default function NexworkTechWebsite() {
       </div>)}
 
       {/* ================= FOOTER ================= */}
-<<<<<<< HEAD
       <footer id="footer" className="border-t border-[#333333] bg-[var(--nx-card)] pt-16 pb-12 px-6 relative z-10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
           <div>
             <div className="flex items-center gap-3 mb-4">
+              <img src={content.brand.logoImage || "/logo/nx-mark.svg"} alt="" className="h-8 w-auto" />
               <span className="text-lg font-black tracking-wider text-white">
                 {content.brand.name} <span className="text-[var(--nx-accent)]">{content.brand.highlight}</span>
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               {content.footer.about}
-=======
-      <footer id="footer" className="border-t border-[#D5DCE6] bg-[#ffffff] pt-16 pb-12 px-6 relative z-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-[#FF7A1A] flex items-center justify-center font-black text-[#0B1F3A]">
-                N
-              </div>
-              <span className="text-lg font-black tracking-wider text-white">
-                NEXWORK <span className="text-[#FF7A1A]">TECH</span>
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Your engineering partner for AI Automation, AIoT and Industrial Automation — intelligent software connected to real hardware and plants.
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             </p>
-            <SocialLinks owner={owner} className="mt-5" />
+            <SocialLinks owner={{ ...owner, instagram: owner.instagram || "instagram.com" }} className="mt-5" />
           </div>
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-4">
-<<<<<<< HEAD
               {content.footer.servicesHeading}
-=======
-              Our Divisions
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               {services.map((sv) => (
                 <li key={sv.id}>• {sv.title}</li>
               ))}
-              <li>
-<<<<<<< HEAD
-                <button onClick={() => setIsRemoteOpen(true)} className="hover:text-cyan-400">• {content.menu.remote.label}</button>
-=======
-                <button onClick={() => setIsRemoteOpen(true)} className="hover:text-cyan-400">• Remote Work</button>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
-              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-4">
-<<<<<<< HEAD
               {content.footer.contactHeading}
-=======
-              Direct Contact
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             </h4>
             <a
               href={`mailto:${owner.email}`}
@@ -1897,32 +1410,19 @@ export default function NexworkTechWebsite() {
               <Phone className="w-3.5 h-3.5 text-slate-500" /> {owner.phone}
             </p>
             <p className="text-xs text-slate-400 leading-relaxed mt-3 max-w-xs">
-<<<<<<< HEAD
               {content.footer.address}
             </p>
             <p className="inline-block mt-3 px-3 py-1 rounded-full border border-[#333333] text-[11px] text-slate-300">
               {content.footer.badge}
-=======
-              C26/50A, Baag Kanhaiya Lal, Kabeer Road, Lahurabir, Varanasi 221001
-            </p>
-            <p className="inline-block mt-3 px-3 py-1 rounded-full border border-[#243955] text-[11px] text-slate-300">
-              Udyam Registered · UDYAM-UP-75-0216164
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             </p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="text-center sm:text-left space-y-1">
-<<<<<<< HEAD
             <p>© {year} {content.footer.copyright}</p>
             <p>
               {content.footer.credit}
-=======
-            <p>© {year} Nexwork Tech. All rights reserved.</p>
-            <p>
-              Design &amp; Developed by <span className="text-cyan-400 font-semibold">Nexwork Tech</span>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             </p>
           </div>
 
@@ -1952,11 +1452,7 @@ export default function NexworkTechWebsite() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-<<<<<<< HEAD
               className="bg-[var(--nx-card)] border border-[#333333] rounded-2xl max-w-lg w-full p-8 relative shadow-2xl max-h-[92vh] overflow-y-auto"
-=======
-              className="bg-[#ffffff] border border-[#D5DCE6] rounded-2xl max-w-lg w-full p-8 relative shadow-2xl max-h-[92vh] overflow-y-auto"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             >
               <button
                 onClick={() => setIsEnquiryOpen(false)}
@@ -1966,11 +1462,7 @@ export default function NexworkTechWebsite() {
               </button>
 
               <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-<<<<<<< HEAD
                 NEXWORK TECH PROJECT DESK
-=======
-                NEXWORKTECH PROJECT DESK
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               </span>
               <h3 className="text-2xl font-bold text-white mt-1 mb-6">
                 Send a Project Enquiry
@@ -2023,11 +1515,7 @@ export default function NexworkTechWebsite() {
                       onChange={(e) =>
                         setEnquiryForm({ ...enquiryForm, service: e.target.value })
                       }
-<<<<<<< HEAD
                       className="w-full px-4 py-3 rounded-xl bg-[var(--nx-card)] border border-white/15 text-sm text-white focus:border-[var(--nx-accent)] outline-none"
-=======
-                      className="w-full px-4 py-3 rounded-xl bg-[#ffffff] border border-white/15 text-sm text-white focus:border-[#FF7A1A] outline-none"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                     >
                       {services.map((sv) => (
                         <option key={sv.id} value={sv.title}>{sv.title}</option>
@@ -2036,11 +1524,7 @@ export default function NexworkTechWebsite() {
                       <option value="Mobile App">Mobile App</option>
                       <option value="WhatsApp Bot & Automation">WhatsApp Bot &amp; Automation</option>
                       <option value="IoT Smart Home">IoT Smart Home</option>
-<<<<<<< HEAD
                       <option value="Complete Project (Website + App + AI + IoT)">Complete Project (Website + App + AI + IoT)</option>
-=======
-                      <option value="Complete Project (AI + AIoT + Industrial)">Complete Project (AI + AIoT + Industrial)</option>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                     </select>
                   </div>
 
@@ -2062,11 +1546,7 @@ export default function NexworkTechWebsite() {
 
                   <button
                     type="submit"
-<<<<<<< HEAD
                     className="w-full py-3.5 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20"
-=======
-                    className="w-full py-3.5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   >
                     <Send className="w-4 h-4" /> Submit Enquiry
                   </button>
@@ -2091,11 +1571,7 @@ export default function NexworkTechWebsite() {
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 30, opacity: 0 }}
-<<<<<<< HEAD
               className="bg-[#111111] border border-white/15 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl"
-=======
-              className="bg-[#0B1F3A] border border-white/15 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             >
               <button
                 onClick={() => setIsAdminModalOpen(false)}
@@ -2109,13 +1585,9 @@ export default function NexworkTechWebsite() {
                   <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mx-auto mb-4 text-cyan-400">
                     <Lock className="w-6 h-6" />
                   </div>
-<<<<<<< HEAD
                   <h3 className="text-2xl font-bold text-white">NEXWORK TECH Admin</h3>
-=======
-                  <h3 className="text-2xl font-bold text-white">NEXWORKTECH Admin</h3>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   <p className="text-xs text-slate-400 mt-1 mb-6">
-                    Enter admin password to manage services, projects, reviews, owner info, remote work & team.
+                    Enter admin password to edit text, manage projects and see enquiries.
                   </p>
 
                   {!showForgot ? (
@@ -2131,11 +1603,7 @@ export default function NexworkTechWebsite() {
                       <button
                         type="submit"
                         disabled={loginBusy}
-<<<<<<< HEAD
                         className="w-full py-3 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm disabled:opacity-60"
-=======
-                        className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm disabled:opacity-60"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                       >
                         {loginBusy ? "Checking..." : "Unlock Dashboard"}
                       </button>
@@ -2174,11 +1642,7 @@ export default function NexworkTechWebsite() {
                           {forgotMsg.text}
                         </p>
                       )}
-<<<<<<< HEAD
                       <button type="submit" className="w-full py-3 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm">
-=======
-                      <button type="submit" className="w-full py-3 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-sm">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                         Reset Password
                       </button>
                       <button
@@ -2199,24 +1663,11 @@ export default function NexworkTechWebsite() {
                         ● ADMIN SESSION ACTIVE
                       </span>
                       <h3 className="text-2xl font-bold text-white">
-<<<<<<< HEAD
                         NEXWORK TECH Control Panel
-=======
-                        NEXWORKTECH Control Panel
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                       </h3>
                     </div>
 
                     <div className="flex items-center gap-2 mr-10">
-<<<<<<< HEAD
-=======
-                      <a
-                        href="/team"
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 text-xs font-bold"
-                      >
-                        <Users className="w-3.5 h-3.5" /> Team Panel
-                      </a>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                       <button
                         onClick={handleAdminLogout}
                         className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs font-semibold"
@@ -2238,15 +1689,9 @@ export default function NexworkTechWebsite() {
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
                     {[
                       ["Enquiries", enquiries.length, "text-[#FF9A4D]"],
-                      ["Reviews on site", `${featuredReviews.length} / ${reviews.length}`, "text-cyan-400"],
-                      ["Services", services.length, "text-emerald-400"],
                       ["Client projects", projects.length, "text-amber-400"],
                     ].map(([l, n, c]) => (
-<<<<<<< HEAD
                       <div key={l} className="rounded-2xl bg-[var(--nx-card)] border border-[#333333] p-4">
-=======
-                      <div key={l} className="rounded-2xl bg-[#0A1628] border border-[#243955] p-4">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                         <p className="text-[10px] uppercase tracking-widest text-slate-400">{l}</p>
                         <p className={`text-2xl font-black mt-1 ${c}`}>{n}</p>
                       </div>
@@ -2254,32 +1699,20 @@ export default function NexworkTechWebsite() {
                   </div>
 
                   {/* Admin Navigation Tabs */}
-<<<<<<< HEAD
                   <div className="flex flex-wrap gap-1.5 mt-5 mb-6 p-1.5 rounded-2xl bg-[var(--nx-card)] border border-[#333333]">
                     {[
-                      ["website", "Website Editor"],
-=======
-                  <div className="flex flex-wrap gap-1.5 mt-5 mb-6 p-1.5 rounded-2xl bg-[#0A1628] border border-[#243955]">
-                    {[
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
-                      ["enquiries", `1. Client Enquiries (${enquiries.length})`],
-                      ["services", `2. Services & Showcase`],
-                      ["projects", `3. Projects`],
-                      ["reviews", `4. Reviews (${featuredReviews.length} on site)`],
-                      ["owner", "5. Owner & Social Links"],
-                      ["remote", "6. Remote Work"],
-                                      ["security", "7. Password & Security"],
+                      ["website", "Text & Design"],
+                      ["enquiries", `Enquiries (${enquiries.length})`],
+                      ["projects", "Projects"],
+                      ["owner", "About: Naam, Photo, Instagram"],
+                                      ["security", "Password"],
                     ].map(([key, label]) => (
                       <button
                         key={key}
                         onClick={() => setActiveAdminTab(key)}
                         className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                           activeAdminTab === key
-<<<<<<< HEAD
                             ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950"
-=======
-                            ? "bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                             : "bg-transparent text-slate-300 hover:bg-white/10"
                         }`}
                       >
@@ -2336,11 +1769,7 @@ export default function NexworkTechWebsite() {
                         <p className="text-xs text-cyan-200">
                           Only the reviews you <strong>select</strong> here will be shown on the website. Unselected reviews are visible only to you.
                         </p>
-<<<<<<< HEAD
                         <span className="px-3 py-1 rounded-full bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-black text-xs">
-=======
-                        <span className="px-3 py-1 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-black text-xs">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                           On website: {featuredReviews.length}
                         </span>
                       </div>
@@ -2392,11 +1821,7 @@ export default function NexworkTechWebsite() {
                                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                                   rev.featured
                                     ? "bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20"
-<<<<<<< HEAD
                                     : "bg-white/10 hover:bg-[var(--nx-accent)] hover:text-slate-950 text-slate-200"
-=======
-                                    : "bg-white/10 hover:bg-[#FF7A1A] hover:text-slate-950 text-slate-200"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                                 }`}
                               >
                                 {rev.featured
@@ -2424,14 +1849,9 @@ export default function NexworkTechWebsite() {
                   )}
 
                   {/* TAB 3: PROJECTS */}
-<<<<<<< HEAD
                   {activeAdminTab === "website" && <ContentAdmin content={content} setContent={editContent} onSave={() => persistContent("PUT")} onReset={() => persistContent("DELETE")} message={contentMsg} />}
-=======
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                   {activeAdminTab === "projects" && <ProjectsAdmin projects={projects} setProjects={setProjects} />}
 
-                  {/* TAB 6: REMOTE WORK */}
-                  {activeAdminTab === "remote" && <RemoteAdmin />}
 
                   {/* TAB 5: EDIT OWNER, SOCIAL LINKS & COMPANY DETAILS */}
                   {activeAdminTab === "owner" && (
@@ -2555,11 +1975,7 @@ export default function NexworkTechWebsite() {
                         <button
                           onClick={() => persistOwner()}
                           disabled={!ownerDirty}
-<<<<<<< HEAD
                           className="px-6 py-2.5 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs disabled:opacity-40"
-=======
-                          className="px-6 py-2.5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs disabled:opacity-40"
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                         >
                           Save Changes
                         </button>
@@ -2603,11 +2019,7 @@ export default function NexworkTechWebsite() {
                       {pwMsg.text && (
                         <p className={`text-xs ${pwMsg.type === "ok" ? "text-emerald-400" : "text-rose-400"}`}>{pwMsg.text}</p>
                       )}
-<<<<<<< HEAD
                       <button type="submit" className="px-6 py-2.5 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs">
-=======
-                      <button type="submit" className="px-6 py-2.5 rounded-xl bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs">
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                         Update Password
                       </button>
                       <p className="text-[11px] text-slate-500">
@@ -2622,7 +2034,7 @@ export default function NexworkTechWebsite() {
         )}
       </AnimatePresence>
 
-      <RemoteWorkModal open={isRemoteOpen} onClose={() => setIsRemoteOpen(false)} />
+      
     </div>
   );
 }

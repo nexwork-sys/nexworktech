@@ -196,11 +196,7 @@ export default function ProjectDetail({ id, user, onBack }) {
         <div className={`${card} p-5 xl:col-span-2 space-y-4`}>
           <div className="flex gap-2">
             {[["commits", `GitHub Commits (${commits.length})`], ["updates", "Updates & Activity"]].map(([k, l]) => (
-<<<<<<< HEAD
               <button key={k} onClick={() => setPanel(k)} className={`px-3 py-2 rounded-xl text-xs font-bold ${panel === k ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950" : "bg-white/5 text-slate-300 hover:bg-white/10"}`}>{l}</button>
-=======
-              <button key={k} onClick={() => setPanel(k)} className={`px-3 py-2 rounded-xl text-xs font-bold ${panel === k ? "bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950" : "bg-white/5 text-slate-300 hover:bg-white/10"}`}>{l}</button>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
             ))}
           </div>
 

@@ -64,11 +64,7 @@ export default function Chat({ user, initialWith = null }) {
           const mine = String(m.sender) === user.id;
           return (
             <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-<<<<<<< HEAD
               <div className={`max-w-[80%] px-3.5 py-2 rounded-2xl text-xs whitespace-pre-line break-words ${mine ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 rounded-br-sm" : "bg-white/10 text-slate-100 rounded-bl-sm"}`}>
-=======
-              <div className={`max-w-[80%] px-3.5 py-2 rounded-2xl text-xs whitespace-pre-line break-words ${mine ? "bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 rounded-br-sm" : "bg-white/10 text-slate-100 rounded-bl-sm"}`}>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
                 {m.text}
                 <span className={`block text-[9px] mt-1 ${mine ? "text-slate-700" : "text-slate-500"}`}>{timeAgo(m.createdAt)}</span>
               </div>
@@ -101,11 +97,7 @@ export default function Chat({ user, initialWith = null }) {
               <p className="text-xs font-bold text-white truncate">{t.user.name}</p>
               <p className="text-[10px] text-slate-500 truncate">{t.last ? t.last.text : "No messages"}</p>
             </div>
-<<<<<<< HEAD
             {t.unread > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 text-[10px] font-black">{t.unread}</span>}
-=======
-            {t.unread > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 text-[10px] font-black">{t.unread}</span>}
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
           </button>
         ))}
       </div>

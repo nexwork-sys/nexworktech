@@ -6,11 +6,7 @@ import { api, inp, sel, card, btnPrimary, btnGhost, btnDanger, Err, Label, Image
 
 const EMPTY_SERVICE = { id: null, kind: "ai", tag: "", title: "", description: "", features: "" };
 const EMPTY_PIC = { id: null, title: "", category: "AI Automation", description: "", image: "" };
-<<<<<<< HEAD
 const KIND_LABEL = { ai: "AI Automation icon", aiot: "AIoT icon", web: "Website & App icon" };
-=======
-const KIND_LABEL = { ai: "AI Automation icon", aiot: "AIoT icon", industrial: "Industrial Automation icon" };
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
 // Admin yahin se Services cards (AI Automation / AIoT) aur unke Showcase photos edit karta hai.
 export default function ServicesAdmin({ services, setServices, gallery, setGallery }) {
@@ -133,10 +129,6 @@ export default function ServicesAdmin({ services, setServices, gallery, setGalle
               <select className={`${sel} w-full`} value={pf.category} onChange={(e) => setPf({ ...pf, category: e.target.value })}>
                 <option value="AI Automation">AI Automation</option>
                 <option value="AIoT">AIoT</option>
-<<<<<<< HEAD
-=======
-                <option value="Industrial Automation">Industrial Automation</option>
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
               </select>
             </div>
           </div>

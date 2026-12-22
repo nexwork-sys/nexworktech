@@ -10,12 +10,12 @@ export const DEFAULT_CONTENT = {
     pricing: { label: "Pricing", show: true },
     about: { label: "About", show: true },
     contact: { label: "Contact", show: true },
-    remote: { label: "Remote Work", show: true },
   },
   home: {
     sections: [
       { id: "hero", show: true },
       { id: "wall", show: true },
+      { id: "video", show: true },
       { id: "reel", show: true },
       { id: "panels", show: true },
       { id: "care", show: true },
@@ -35,6 +35,7 @@ export const DEFAULT_CONTENT = {
       button2Link: "/projects",
       photos: [],
     },
+    video: { video: "/videos/video.mp4" },
     wall: [
       { title: "Website", color: "#dbe4f0", show: true },
       { title: "Mobile app", color: "#14245c", show: true },
@@ -94,11 +95,8 @@ export const DEFAULT_CONTENT = {
     about: {
       eyebrow: "ABOUT US",
       heading: "About Nexwork Tech",
-      text: "Based in Varanasi, we build AI automation, IoT devices, websites and apps for small businesses and factories.",
+      text: "Nexwork Tech is a technology company based in Varanasi. We build AI automation, IoT devices, websites and mobile apps for small businesses and factories. Our idea is simple: technology should save time, reduce repeated work and help a business serve its customers better. We do not want to hand over software that looks good in a demo but is difficult to use in daily work.\n\nMany businesses still manage enquiries, orders, bills and reports by hand. Messages get missed, the same details are typed again and again, and owners spend their evenings checking registers. We look at how the work actually happens and then suggest a practical solution. Sometimes that is a website with an enquiry form. Sometimes it is a bot that replies to common questions, creates an invoice or sends a daily report. Sometimes it is a small device that reads temperature or switches a fan and shows the information on a phone.\n\nOur work covers three areas. In websites and apps, we build business websites, admin panels, customer portals and mobile apps that your team can understand and update. In AI automation, we connect your tools so that routine steps happen with less manual effort, while you stay in control of important decisions. In IoT, we connect hardware to the cloud using boards such as the ESP32, so that machines, rooms and appliances can be monitored and controlled from anywhere with an internet connection.\n\nWe follow a clear process. First, we talk and understand your need. Next, we share the scope, price and timeline in writing. During development, you see the progress and give feedback, so there are no surprises at the end. After launch, we help with hosting, updates, bug fixes and small changes. A project is useful only when it keeps working, and we take that responsibility seriously.\n\nWe believe in plain language and honest advice. If a simple solution is enough, we will say so. If a feature will add cost without adding value, we will tell you before building it. You do not need technical knowledge to work with us. You only need to explain your problem, your customers and your goal. We will handle the technical part and explain each step in words that make sense.\n\nSmall businesses deserve the same quality of tools that large companies use. Shops, clinics, coaching centres, restaurants, workshops and factories all have different needs, so we avoid forcing one package on everyone. We start small where possible, test with real users and grow the system as your business grows.\n\nBeing based in Varanasi, we understand that many local businesses want modern tools but are unsure where to begin, what they should cost or who will help afterwards. Our aim is to make that first step clear and comfortable.\n\nNexwork Tech is led by its founder, whose profile is given below. If you have an idea, a slow process or a task that wastes your time every day, send us an enquiry. We will listen first and then suggest the next step.",
       tags: ["Websites & Apps", "AI Automation", "IoT"],
-      remoteHeading: "Remote Work",
-      remoteText: "Want to hire us, or looking for work? Send us your project, or browse the work we have posted (with rate and description) and show your interest.",
-      remoteButton: "Start Remote Work",
     },
     contact: {
       eyebrow: "CONTACT",

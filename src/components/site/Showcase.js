@@ -51,6 +51,19 @@ function Hero({ data, fallbackPhotos }) {
   );
 }
 
+// Admin ka video: file na ho to section chhup jata hai
+function Clip({ src }) {
+  const ref = useRef(null);
+  const [bad, setBad] = useState("");
+  useEffect(() => { if (ref.current?.error) Promise.resolve().then(() => setBad(src)); }, [src]);
+  if (!src || bad === src) return null;
+  return (
+    <section className="px-[2vw] py-12">
+      <video key={src} ref={ref} src={src} onError={() => setBad(src)} autoPlay muted loop playsInline controls className="w-full max-w-5xl mx-auto aspect-video object-contain rounded-2xl border border-white/20 bg-black" />
+    </section>
+  );
+}
+
 // Scroll par wall chhoti se badi hoti hai (sirf jab wall banner ke theek neeche ho)
 function Wall({ items, grow }) {
   const ref = useRef(null);
@@ -117,6 +130,7 @@ export default function Showcase({ home, approved, fallbackPhotos }) {
   const view = {
     hero: () => <Hero data={home.hero} fallbackPhotos={fallbackPhotos} />,
     wall: (i) => <Wall items={home.wall} grow={shown[i - 1]?.id === "hero"} />,
+    video: () => <Clip src={home.video.video} />,
     reel: () => <Reel data={home.reel} tiles={home.wall} />,
     panels: () => (
       <section>

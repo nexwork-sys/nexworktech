@@ -4,7 +4,7 @@ import { ArrowUp, ArrowDown, Trash2, Plus } from "lucide-react";
 import { blank, DEFAULT_CONTENT } from "@/lib/content";
 
 const GROUPS = [["home", "Home Page"], ["theme", "Colors"], ["brand", "Logo"], ["menu", "Menu"], ["pages", "Other Pages"], ["pricing", "Pricing"], ["footer", "Footer"]];
-const SECTION_NAMES = { hero: "Top banner", wall: "3D service cards", reel: "Showreel", panels: "Big colour panels", care: "We build it (cards)", steps: "Four steps", reviews: "Client reviews", faq: "FAQ", cta: "Last call-to-action" };
+const SECTION_NAMES = { hero: "Top banner", wall: "3D service cards", video: "My video (cards ke neeche)", reel: "Showreel", panels: "Big colour panels", care: "We build it (cards)", steps: "Four steps", reviews: "Client reviews", faq: "FAQ", cta: "Last call-to-action" };
 const FIXED = ["wall", "panels", "sections"]; // inki ginti design se judi hai
 const box = "w-full px-3 py-2 rounded-xl bg-[#0a0a0a] border border-[#333333] text-sm text-white";
 const small = "p-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-30";
@@ -28,6 +28,15 @@ function ImageField({ value, onChange }) {
   );
 }
 
+function VideoField({ value, onChange }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <input className={`${box} flex-1 min-w-40`} placeholder="Video URL" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input type="file" accept="video/mp4,video/webm" className="text-xs text-slate-400" onChange={async (e) => { const f = e.target.files[0]; if (f) { const url = await upload(f); if (url) onChange(url); } }} />
+    </div>
+  );
+}
+
 function Field({ name, value, onChange, template }) {
   if (typeof value === "boolean")
     return <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} /> {label(name)}</label>;
@@ -39,6 +48,7 @@ function Field({ name, value, onChange, template }) {
         <label className="block text-[11px] text-slate-400 mb-1">{label(name)}</label>
         {/color$/i.test(name) ? <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="w-16 h-9 bg-transparent" />
           : /image$/i.test(name) ? <ImageField value={value} onChange={onChange} />
+          : /video$/i.test(name) ? <VideoField value={value} onChange={onChange} />
           : long ? <textarea rows={2} className={box} value={value} onChange={(e) => onChange(e.target.value)} />
           : <input className={box} value={value} onChange={(e) => onChange(e.target.value)} />}
       </div>

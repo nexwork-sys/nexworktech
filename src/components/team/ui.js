@@ -16,7 +16,6 @@ export async function api(url, method = "GET", body) {
 }
 
 export const inp =
-<<<<<<< HEAD
   "w-full px-3.5 py-2.5 rounded-xl bg-[#0a0a0a] border border-[#333333] text-xs text-white placeholder:text-slate-500 focus:border-[var(--nx-accent)] outline-none";
 export const sel = "px-3 py-2 rounded-xl bg-[#0a0a0a] border border-[#333333] text-xs text-white outline-none focus:border-[var(--nx-accent)]";
 const btn = "px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 inline-flex items-center justify-center gap-1.5";
@@ -24,15 +23,6 @@ export const btnPrimary = `${btn} bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-
 export const btnGhost = `${btn} bg-white/10 text-slate-200 hover:bg-white/15`;
 export const btnDanger = `${btn} bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 border border-rose-500/20`;
 export const card = "rounded-2xl bg-[#111111] border border-[#333333] shadow-[0_6px_24px_rgba(0,0,0,0.25)]";
-=======
-  "w-full px-3.5 py-2.5 rounded-xl bg-[#0A1628] border border-[#243955] text-xs text-white placeholder:text-slate-500 focus:border-[#FF7A1A] outline-none";
-export const sel = "px-3 py-2 rounded-xl bg-[#0A1628] border border-[#243955] text-xs text-white outline-none focus:border-[#FF7A1A]";
-const btn = "px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-50 inline-flex items-center justify-center gap-1.5";
-export const btnPrimary = `${btn} bg-[#FF7A1A] hover:bg-[#FF9A4D] text-slate-950 hover:bg-[#FF9A4D]`;
-export const btnGhost = `${btn} bg-white/10 text-slate-200 hover:bg-white/15`;
-export const btnDanger = `${btn} bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 border border-rose-500/20`;
-export const card = "rounded-2xl bg-[#12233D] border border-[#243955] shadow-[0_6px_24px_rgba(0,0,0,0.25)]";
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
 
 export const STATUS = {
   todo: { label: "To Do", cls: "bg-slate-500/15 text-slate-300 border-slate-400/20" },
@@ -96,11 +86,7 @@ export function Modal({ title, onClose, children, wide = false }) {
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-<<<<<<< HEAD
         className={`bg-[#111111] border border-white/15 rounded-3xl w-full ${wide ? "max-w-2xl" : "max-w-lg"} max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl`}
-=======
-        className={`bg-[#0B1F3A] border border-white/15 rounded-3xl w-full ${wide ? "max-w-2xl" : "max-w-lg"} max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl`}
->>>>>>> 5e9aa94722f6e1fffcc138d513cd1a8aa102131a
       >
         <button onClick={onClose} className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400">
           <X className="w-4 h-4" />
