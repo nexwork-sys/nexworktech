@@ -37,7 +37,8 @@ import {
   Menu,
 } from "lucide-react";
 import { DEFAULT_GALLERY, DEFAULT_OWNER, DEFAULT_REVIEWS, DEFAULT_SERVICES, DEFAULT_PROJECTS } from "@/lib/defaults";
-import { SocialLinks } from "@/components/site/icons";
+import { SocialLinks, SOCIALS } from "@/components/site/icons";
+import OwnerAdmin, { founderKey } from "@/components/admin/OwnerAdmin";
 import PricingSection, { HowItWorks } from "@/components/site/PricingSection";
 import ServicesAdmin from "@/components/admin/ServicesAdmin";
 import ProjectsAdmin from "@/components/admin/ProjectsAdmin";
@@ -461,7 +462,7 @@ export default function NexworkTechWebsite() {
   const [ownerMsg, setOwnerMsg] = useState("");
   const [uploading, setUploading] = useState(false);
   const [loginError, setLoginError] = useState("");
-  const [activeAdminTab, setActiveAdminTab] = useState("website");
+  const [activeAdminTab, setActiveAdminTab] = useState("home");
   const [content, setContent] = useState(DEFAULT_CONTENT);
   const [contentMsg, setContentMsg] = useState("");
   const editContent = (next) => { setContent(next); setContentMsg("Unsaved changes: Save Website dabayein."); };
@@ -1049,21 +1050,15 @@ export default function NexworkTechWebsite() {
                 className="rounded-2xl overflow-hidden bg-[var(--nx-card)] border border-[#333333] hover:border-[var(--nx-accent)] transition-all flex flex-col"
               >
                 {pr.images?.length > 0 && (
-                  <div
-                    className="relative grid gap-1 h-44 sm:h-52 overflow-hidden bg-gradient-to-br from-[#111111] to-[#1f1f1f]"
-                    style={{ gridTemplateColumns: `repeat(${Math.min(pr.images.length, 3)}, minmax(0, 1fr))` }}
-                  >
-                    <span aria-hidden className="absolute inset-0 flex items-center justify-center text-5xl font-black tracking-tight text-[#ffffff]/10 select-none">
-                      {pr.name}
-                    </span>
-                    {pr.images.slice(0, 3).map((src, i) => (
+                  <div className="grid grid-cols-5 gap-1 p-2 bg-slate-900">
+                    {pr.images.map((src, i) => (
                       <img
                         key={i}
                         src={src}
                         alt={`${pr.name} ${i + 1}`}
                         loading="lazy"
-                        onError={(e) => (e.currentTarget.style.visibility = "hidden")}
-                        className={`relative w-full h-full min-h-0 ${/logo|\.svg/i.test(src) ? "object-contain p-4" : "object-cover"}`}
+                        onError={(e) => (e.currentTarget.style.display = "none")}
+                        className={`w-full object-contain ${i === 0 ? "col-span-5 aspect-video" : "aspect-square"}`}
                       />
                     ))}
                   </div>
@@ -1131,7 +1126,7 @@ export default function NexworkTechWebsite() {
               <div className="flex items-center gap-2"><Phone className="w-4 h-4 text-cyan-400" /><span>{owner.phone}</span></div>
               <div className="flex items-center gap-2"><Globe className="w-4 h-4 text-cyan-400" /><span>{owner.location}</span></div>
             </div>
-            <SocialLinks owner={{ ...owner, instagram: owner.instagram || "instagram.com" }} className="mt-5" />
+            <SocialLinks owner={Object.fromEntries(SOCIALS.map((s) => [s.key, owner[founderKey(s.key)]]))} className="mt-5" />
           </div>
         </div>
       </section>
@@ -1704,32 +1699,35 @@ export default function NexworkTechWebsite() {
                     ))}
                   </div>
 
-                  {/* Admin Navigation Tabs */}
-                  <div className="flex flex-wrap gap-1.5 mt-5 mb-6 p-1.5 rounded-2xl bg-[var(--nx-card)] border border-[#333333]">
-                    {[
-                      ["website", "Text & Design"],
-                      ["enquiries", `Enquiries (${enquiries.length})`],
-                      ["reviews", `Reviews (${adminReviews.filter((r) => !r.featured).length} not on site)`],
-                      ["projects", "Projects"],
-                      ["owner", "About: Naam, Photo, Instagram"],
-                                      ["security", "Password"],
-                    ].map(([key, label]) => (
-                      <button
-                        key={key}
-                        onClick={() => {
-                          setActiveAdminTab(key);
-                          if (key === "reviews") loadAdminData(); // naye reviews turant dikhein
-                        }}
-                        className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                          activeAdminTab === key
-                            ? "bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950"
-                            : "bg-transparent text-slate-300 hover:bg-white/10"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
+                  {/* Admin menu: page ke hisaab se */}
+                  {(() => {
+                    const menu = [
+                      ["Website ke pages", [["home", "Home page", "/"], ["services", "Services page", "/services"], ["projects", "Projects page", "/projects"], ["about", "About page", "/about"], ["pricing", "Pricing page", "/pricing"], ["contact", "Contact page", "/contact"], ["livebot", "Live Bot page", "/livebot"], ["footer", "Footer", "/#footer"]]],
+                      ["Aaye hue messages", [["enquiries", `Enquiries (${enquiries.length})`], ["reviews", `Reviews (${adminReviews.filter((r) => !r.featured).length} not on site)`]]],
+                      ["Settings", [["design", "Logo, menu, colors"], ["security", "Password"]]],
+                    ];
+                    const current = menu.flatMap(([, items]) => items).find(([key]) => key === activeAdminTab);
+                    return (
+                      <>
+                        <nav className="mt-5 space-y-3 p-3 rounded-2xl border border-[#333333]">
+                          {menu.map(([group, items]) => (
+                            <div key={group} className="flex flex-wrap items-center gap-1.5">
+                              <span className="w-full sm:w-40 text-[11px] text-slate-400">{group}</span>
+                              {items.map(([key, label]) => (
+                                <button key={key} type="button" onClick={() => { setActiveAdminTab(key); if (key === "reviews") loadAdminData(); }} className={`px-3 py-2 rounded-xl text-xs font-bold ${activeAdminTab === key ? "bg-[var(--nx-accent)] text-black" : "bg-white/10"}`}>
+                                  {label}
+                                </button>
+                              ))}
+                            </div>
+                          ))}
+                        </nav>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mt-6 mb-4">
+                          <h4 className="text-lg font-bold text-white">Abhi edit ho raha hai: {current?.[1]}</h4>
+                          {current?.[2] && <a href={current[2]} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-xl border border-[#333333] text-xs font-bold">Website pe dekho</a>}
+                        </div>
+                      </>
+                    );
+                  })()}
 
                   {/* TAB 1: CLIENT ENQUIRIES */}
                   {activeAdminTab === "enquiries" && (
@@ -1854,153 +1852,24 @@ export default function NexworkTechWebsite() {
                   )}
 
                   {/* TAB 2: SERVICES + SHOWCASE */}
-                  {activeAdminTab === "services" && (
-                    <ServicesAdmin services={services} setServices={setServices} gallery={gallery} setGallery={setGallery} />
-                  )}
-
-                  {/* TAB 3: PROJECTS */}
-                  {activeAdminTab === "website" && <ContentAdmin content={content} setContent={editContent} onSave={() => persistContent("PUT")} onReset={() => persistContent("DELETE")} message={contentMsg} />}
-                  {activeAdminTab === "projects" && <ProjectsAdmin projects={projects} setProjects={setProjects} />}
-
-
-                  {/* TAB 5: EDIT OWNER, SOCIAL LINKS & COMPANY DETAILS */}
-                  {activeAdminTab === "owner" && (
-                    <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
-                      <h4 className="text-sm font-bold text-cyan-400">
-                        Update Owner Profile & Footer Contact Details
-                      </h4>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-[11px] text-slate-400 mb-1">
-                            Owner Name
-                          </label>
-                          <input
-                            type="text"
-                            value={owner.name}
-                            onChange={(e) => saveOwner({ ...owner, name: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] text-slate-400 mb-1">
-                            Owner Role / Title
-                          </label>
-                          <input
-                            type="text"
-                            value={owner.role}
-                            onChange={(e) => saveOwner({ ...owner, role: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-[11px] text-slate-400 mb-1">
-                            Company Email (Shows in Footer & Drawer)
-                          </label>
-                          <input
-                            type="email"
-                            value={owner.email}
-                            onChange={(e) => saveOwner({ ...owner, email: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] text-slate-400 mb-1">
-                            Phone Number
-                          </label>
-                          <input
-                            type="text"
-                            value={owner.phone}
-                            onChange={(e) => saveOwner({ ...owner, phone: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] text-slate-400 mb-1">
-                          Owner Bio / Description
-                        </label>
-                        <textarea
-                          rows={3}
-                          value={owner.bio}
-                          onChange={(e) => saveOwner({ ...owner, bio: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                        />
-                      </div>
-
-                      <div className="pt-2 border-t border-white/10">
-                        <h5 className="text-xs font-bold text-slate-300 mb-3">Social Links (leave blank to hide the icon)</h5>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          {[
-                            ["linkedin", "LinkedIn profile link", "https://linkedin.com/in/..."],
-                            ["instagram", "Instagram link", "https://instagram.com/..."],
-                            ["facebook", "Facebook link", "https://facebook.com/..."],
-                            ["whatsapp", "WhatsApp number or link", "91XXXXXXXXXX"],
-                            ["youtube", "YouTube link (optional)", "https://youtube.com/@..."],
-                          ].map(([k, label, ph]) => (
-                            <div key={k}>
-                              <label className="block text-[11px] text-slate-400 mb-1">{label}</label>
-                              <input
-                                type="text"
-                                placeholder={ph}
-                                value={owner[k] || ""}
-                                onChange={(e) => saveOwner({ ...owner, [k]: e.target.value })}
-                                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                              />
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-2">
-                        <div>
-                          <label className="block text-[11px] text-slate-400 mb-1">
-                            Upload Owner Photo from PC
-                          </label>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) => handleFileUpload(e, "owner")}
-                            className="text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-cyan-500/20 file:text-cyan-300"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[11px] text-slate-400 mb-1">
-                            Or Paste Owner Photo URL
-                          </label>
-                          <input
-                            type="text"
-                            value={owner.photo}
-                            onChange={(e) => saveOwner({ ...owner, photo: e.target.value })}
-                            className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3 pt-2">
-                        <button
-                          onClick={() => persistOwner()}
-                          disabled={!ownerDirty}
-                          className="px-6 py-2.5 rounded-xl bg-[var(--nx-accent)] hover:bg-[#FF9A4D] text-slate-950 font-bold text-xs disabled:opacity-40"
-                        >
-                          Save Changes
-                        </button>
-                        {uploading && <span className="text-[11px] text-cyan-300">Uploading to Cloudinary...</span>}
-                        {ownerMsg && (
-                          <span className={`text-[11px] ${ownerMsg.startsWith("✓") ? "text-emerald-400" : "text-rose-400"}`}>
-                            {ownerMsg}
-                          </span>
-                        )}
-                        {ownerDirty && !ownerMsg && (
-                          <span className="text-[11px] text-amber-300">Unsaved changes — click Save Changes.</span>
-                        )}
-                      </div>
-                    </div>
-                  )}
+                  {(() => {
+                    const editor = (path, onReset) => <ContentAdmin key={path.join(".")} path={path} content={content} setContent={editContent} onSave={() => persistContent("PUT")} onReset={onReset} message={contentMsg} />;
+                    const profile = (mode) => <OwnerAdmin mode={mode} owner={owner} onChange={saveOwner} onSave={() => persistOwner()} onUpload={(e) => handleFileUpload(e, "owner")} dirty={ownerDirty} uploading={uploading} message={ownerMsg} />;
+                    const titles = (text, path) => <div className="mt-8 space-y-3"><h4 className="text-sm font-bold text-cyan-400">{text}</h4>{editor(path)}</div>;
+                    switch (activeAdminTab) {
+                      case "home": return editor(["home"]);
+                      case "services": return <><ServicesAdmin services={services} setServices={setServices} gallery={gallery} setGallery={setGallery} />{titles("Services page ke headings", ["pages", "services"])}</>;
+                      case "projects": return <><ProjectsAdmin projects={projects} setProjects={setProjects} />{titles("Projects page ke headings", ["pages", "projects"])}</>;
+                      case "about": return <>{profile("about")}{titles("About page ka text", ["pages", "about"])}</>;
+                      case "pricing": return editor(["pricing"]);
+                      case "contact": return editor(["pages", "contact"]);
+                      case "livebot": return editor(["pages", "livebot"]);
+                      case "footer": return <>{profile("company")}{titles("Footer ka text", ["footer"])}</>;
+                      case "reviews": return titles("Reviews section ke headings", ["pages", "reviews"]);
+                      case "design": return <>{titles("Logo", ["brand"])}{titles("Menu", ["menu"])}<div className="mt-8 space-y-3"><h4 className="text-sm font-bold text-cyan-400">Colors</h4>{editor(["theme"], () => persistContent("DELETE"))}</div></>;
+                      default: return null;
+                    }
+                  })()}
 
                   {/* TAB 8: PASSWORD & SECURITY */}
                   {activeAdminTab === "security" && (

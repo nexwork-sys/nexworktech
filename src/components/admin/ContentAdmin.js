@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { ArrowUp, ArrowDown, Trash2, Plus } from "lucide-react";
 import { blank, DEFAULT_CONTENT } from "@/lib/content";
 
-const GROUPS = [["home", "Home Page"], ["theme", "Colors"], ["brand", "Logo"], ["menu", "Menu"], ["pages", "Other Pages"], ["pricing", "Pricing"], ["footer", "Footer"]];
 const SECTION_NAMES = { hero: "Top banner", wall: "3D service cards", video: "My video (cards ke neeche)", reel: "Showreel", panels: "Big colour panels", care: "We build it (cards)", steps: "Four steps", reviews: "Client reviews", faq: "FAQ", cta: "Last call-to-action" };
 const FIXED = ["wall", "panels", "sections"]; // inki ginti design se judi hai
 const box = "w-full px-3 py-2 rounded-xl bg-[#0a0a0a] border border-[#333333] text-sm text-white";
@@ -169,19 +168,16 @@ function Field({ name, value, onChange, template }) {
   );
 }
 
-export default function ContentAdmin({ content, setContent, onSave, onReset, message }) {
-  const [group, setGroup] = useState("home");
+// path batata hai ki kaunsa hissa edit ho raha hai, jaise ["home"] ya ["pages", "about"]
+export default function ContentAdmin({ path, content, setContent, onSave, onReset, message }) {
+  const get = (obj) => path.reduce((o, k) => o[k], obj);
+  const put = (obj, [k, ...rest], v) => ({ ...obj, [k]: rest.length ? put(obj[k], rest, v) : v });
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5">
-        {GROUPS.map(([k, l]) => (
-          <button key={k} type="button" onClick={() => setGroup(k)} className={`px-3 py-2 rounded-xl text-xs font-bold ${group === k ? "bg-[var(--nx-accent)] text-black" : "bg-white/10"}`}>{l}</button>
-        ))}
-      </div>
-      <Field name="" value={content[group]} template={DEFAULT_CONTENT[group]} onChange={(v) => setContent({ ...content, [group]: v })} />
+      <Field name="" value={get(content)} template={get(DEFAULT_CONTENT)} onChange={(v) => setContent(put(content, path, v))} />
       <div className="sticky bottom-0 z-10 bg-[#111111] border-t border-white/10 py-3 flex flex-wrap items-center gap-3">
         <button type="button" onClick={onSave} className="px-6 py-2.5 rounded-xl bg-[var(--nx-accent)] text-black font-bold text-xs">Save Website</button>
-        <button type="button" onClick={onReset} className="px-4 py-2.5 rounded-xl bg-white/10 text-xs">Reset everything to default</button>
+        {onReset && <button type="button" onClick={onReset} className="px-4 py-2.5 rounded-xl bg-white/10 text-xs">Reset everything to default</button>}
         <span className="text-xs text-amber-300">{message}</span>
       </div>
     </div>

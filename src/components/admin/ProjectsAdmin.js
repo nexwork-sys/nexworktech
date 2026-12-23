@@ -80,7 +80,7 @@ export default function ProjectsAdmin({ projects, setProjects }) {
         {projects.map((p) => (
           <div key={p.id} className={`${card} p-4 space-y-3`}>
             <div className="grid grid-cols-3 gap-1 h-20 rounded-lg overflow-hidden bg-slate-900">
-              {(p.images || []).slice(0, 3).map((src, i) => <img key={i} src={src} alt="" className="w-full h-full object-cover" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />)}
+              {(p.images || []).slice(0, 3).map((src, i) => <img key={i} src={src} alt="" className="w-full h-full min-h-0 object-contain" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />)}
             </div>
             <div>
               <p className="text-sm font-bold text-white">{p.name}</p>
