@@ -35,7 +35,7 @@ export const DEFAULT_CONTENT = {
       button2Link: "/projects",
       photos: [],
     },
-    video: { video: "/videos/video.mp4" },
+    video: { video: "" },
     wall: [
       { title: "Website", color: "#dbe4f0", show: true },
       { title: "Mobile app", color: "#14245c", show: true },
